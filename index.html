@@ -2,556 +2,315 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#1D4ED8">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Sas 19h30">
-    <link rel="manifest" href="manifest.webmanifest">
-    <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <link rel="apple-touch-icon" href="icon.svg">
-    <title>Sas 19h30 — Exosquelette Exécutif & Régulation</title>
-    <!-- Chargement de Tailwind CSS pour une interface lumineuse, fluide et contrastée -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0B1120">
+    <title>Sas 19h30</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Police Inter pour une lecture apaisée et nette -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
                     colors: {
-                        ice: '#EBF2F8',
-                        ink: '#0F172A',
                         cobalt: '#1D4ED8',
                         ocean: '#0284C7',
-                        emeraldOk: '#16A34A',
+                        ice: '#F0F9FF',
+                        emeraldOk: '#16A34A'
                     },
                     boxShadow: {
-                        'soft': '0 12px 32px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(29, 78, 216, 0.06)',
-                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                        soft: '0 10px 25px -5px rgba(29, 78, 216, 0.12), 0 8px 10px -6px rgba(29, 78, 216, 0.08)'
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Thème clair lumineux en camaïeu de bleus */
-        body {
-            background-color: #EBF2F8;
-            color: #0F172A;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .tab-content {
-            display: none;
-            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .tab-content.active {
-            display: block;
-        }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes floatSlow {
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        @keyframes float {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-4px); }
         }
-        .animate-float {
-            animation: floatSlow 4.5s ease-in-out infinite;
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.015); }
         }
-        @keyframes breatheHalo {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.25); }
-            50% { transform: scale(1.015); box-shadow: 0 0 0 12px rgba(29, 78, 216, 0); }
-        }
-        .animate-breathe {
-            animation: breatheHalo 5s ease-in-out infinite;
-        }
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #EBF2F8;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #93C5FD;
-            border-radius: 9999px;
-        }
+        .animate-breathe { animation: breathe 5s ease-in-out infinite; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between pb-16">
+<body class="bg-slate-950 text-slate-900 min-h-screen antialiased pb-24">
 
-    <!-- =================================================================== -->
-    <!-- EN-TÊTE FIXE EN HAUT + BARRE DE NAVIGATION À 3 ONGLETS              -->
-    <!-- =================================================================== -->
-    <header class="bg-white/95 backdrop-blur-md border-b-2 border-sky-200/90 sticky top-0 z-30 shadow-2xs">
-        <div class="max-w-3xl mx-auto px-4 pt-3 pb-2.5 space-y-2.5">
-            <!-- Ligne supérieure : Identité + Horloge + Sélecteur de créneau -->
-            <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white shadow-md shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
-                            <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
-                            <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-lg font-extrabold text-slate-900 tracking-tight leading-none">Sas 19h30</h1>
-                        <p class="text-xs text-blue-700 font-semibold mt-0.5">Exosquelette exécutif · Emmanuelle</p>
-                    </div>
-                </div>
+    <div class="max-w-2xl mx-auto px-4 pt-5 space-y-5">
 
+        <!-- =================================================================== -->
+        <!-- EN-TÊTE & HORLOGE                                                   -->
+        <!-- =================================================================== -->
+        <header class="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3 text-white shadow-lg">
+            <div>
                 <div class="flex items-center gap-2">
-                    <span id="live-clock" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800 bg-sky-100/90 px-3.5 py-2 rounded-full border border-sky-300">
-                        --:--
-                    </span>
-                    <button type="button" id="btn-open-reminders" class="text-xs font-extrabold bg-sky-100 hover:bg-sky-200 text-blue-900 border border-sky-300 rounded-full px-3 py-2 transition-colors cursor-pointer" title="Rappels horaires et notifications">
-                        Rappels
-                    </button>
-                    <select id="sas-selector" aria-label="Simuler un créneau horaire" class="text-xs font-extrabold bg-blue-50 text-blue-900 border-2 border-blue-200 rounded-full px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer">
-                        <option value="auto">Heure réelle (Auto)</option>
-                        <option value="1600">Tester 16h00</option>
-                        <option value="1800">Tester 18h00</option>
-                        <option value="1900">Tester 19h00</option>
-                        <option value="1930">Tester 19h30</option>
-                    </select>
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Sas 19h30</h1>
+                </div>
+                <p class="text-xs text-slate-400 font-medium mt-0.5">Transition calme du soir</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" id="btn-open-reminders" title="Rappels et notifications" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-sky-400 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                </button>
+                <div id="live-clock" class="px-3.5 py-2 rounded-full bg-slate-800 border border-slate-700 text-xs sm:text-sm font-extrabold font-mono text-sky-300">
+                    --:--
                 </div>
             </div>
+        </header>
 
-            <!-- Barre de navigation fixe à 3 onglets intégrée en haut -->
-            <nav aria-label="Navigation principale" class="grid grid-cols-3 gap-1.5 bg-ice p-1 rounded-full border border-sky-200">
-                <button type="button" data-switch-tab="today" id="nav-today" class="nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full bg-cobalt text-white font-extrabold text-xs shadow-2xs transition-all cursor-pointer">
-                    <svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <span class="pointer-events-none">Aujourd'hui</span>
-                </button>
-                <button type="button" data-switch-tab="pillars" id="nav-pillars" class="nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full text-slate-700 hover:bg-white/80 font-extrabold text-xs transition-all cursor-pointer">
-                    <svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
-                    <span class="pointer-events-none">Mes Piliers</span>
-                </button>
-                <button type="button" data-switch-tab="tracking" id="nav-tracking" class="nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full text-slate-700 hover:bg-white/80 font-extrabold text-xs transition-all cursor-pointer">
-                    <svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-                    <span class="pointer-events-none">Suivi</span>
-                </button>
-            </nav>
+        <!-- BANNIÈRE INSTALLATION PWA -->
+        <div id="pwa-install-banner" class="hidden bg-blue-950 border border-blue-700 rounded-2xl p-3.5 flex items-center justify-between gap-3 text-white">
+            <p class="text-xs font-bold">Installer l'application sur ton écran d'accueil</p>
+            <button type="button" id="btn-install-pwa" class="bg-cobalt hover:bg-blue-600 text-white text-xs font-extrabold px-4 py-2 rounded-full shrink-0 cursor-pointer">
+                Installer
+            </button>
         </div>
-    </header>
 
-    <!-- =================================================================== -->
-    <!-- CONTENU PRINCIPAL                                                   -->
-    <!-- =================================================================== -->
-    <main class="max-w-3xl w-full mx-auto px-4 pt-6 flex-1">
+        <!-- NAVIGATION PAR ONGLETS -->
+        <nav class="grid grid-cols-3 gap-1.5 bg-slate-900 p-1.5 rounded-full border border-slate-800">
+            <button type="button" id="nav-sas" data-switch-tab="sas" class="nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full bg-cobalt text-white font-extrabold text-xs shadow-2xs transition-all cursor-pointer">
+                <span class="pointer-events-none">Sas du soir</span>
+            </button>
+            <button type="button" id="nav-piliers" data-switch-tab="piliers" class="nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full text-slate-300 hover:bg-slate-800 font-extrabold text-xs transition-all cursor-pointer">
+                <span class="pointer-events-none">Mes Piliers</span>
+            </button>
+            <button type="button" id="nav-suivi" data-switch-tab="suivi" class="nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full text-slate-300 hover:bg-slate-800 font-extrabold text-xs transition-all cursor-pointer">
+                <span class="pointer-events-none">Suivi</span>
+            </button>
+        </nav>
 
-        <!-- =============================================================== -->
-        <!-- ONGLET 1 : AUJOURD'HUI (BANDEAU HORAIRE + 4 AIGUILLAGES)        -->
-        <!-- =============================================================== -->
-        <section id="tab-today" class="tab-content active space-y-6">
+        <!-- =================================================================== -->
+        <!-- ONGLET 1 : SAS DU SOIR                                              -->
+        <!-- =================================================================== -->
+        <main id="tab-sas" class="tab-content active space-y-5">
 
-            <!-- Bandeau d'installation PWA autonome -->
-            <div id="pwa-install-banner" class="hidden bg-blue-50 rounded-3xl p-4 border-2 border-blue-300 shadow-card flex items-center justify-between gap-3">
-                <div>
-                    <p class="text-xs font-extrabold text-blue-950">Installer Sas 19h30 sur ton téléphone</p>
-                    <p class="text-[11px] text-blue-800 font-medium">Icône dédiée et ouverture en fenêtre autonome sans barre Chrome.</p>
-                </div>
-                <button type="button" id="btn-install-pwa" class="bg-cobalt hover:bg-blue-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-full shrink-0 cursor-pointer">
-                    Installer
-                </button>
-            </div>
-
-            <!-- Carte d'épinglage du dîner validé pour ce soir -->
-            <div id="pinned-dinner-card" class="hidden bg-gradient-to-r from-emerald-50 to-sky-50 rounded-3xl p-4 sm:p-5 border-2 border-emerald-300 shadow-card flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-11 h-11 rounded-2xl bg-emeraldOk text-white flex items-center justify-center shrink-0 shadow-2xs">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <p class="text-[11px] font-extrabold text-emerald-800 uppercase tracking-wider">Dîner verrouillé pour ce soir</p>
-                        <p id="pinned-dinner-title" class="text-sm sm:text-base text-slate-900 font-extrabold mt-0.5 truncate"></p>
-                    </div>
+            <!-- DÎNER VALIDÉ ÉPINGLÉ -->
+            <div id="pinned-dinner-card" class="hidden bg-emerald-950/90 border-2 border-emerald-500 rounded-3xl p-4 flex items-center justify-between gap-3 text-white shadow-md">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">Dîner validé pour ce soir</span>
+                    <p id="pinned-dinner-title" class="text-sm sm:text-base font-extrabold text-white truncate mt-0.5"></p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" id="btn-change-pinned" class="text-xs font-extrabold text-blue-900 bg-white hover:bg-sky-50 px-3.5 py-2 rounded-full border border-sky-300 transition-colors cursor-pointer">
+                    <button type="button" id="btn-change-pinned" class="text-xs font-extrabold bg-emerald-800 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-full cursor-pointer">
                         Changer
                     </button>
-                    <button type="button" id="btn-clear-pinned" title="Retirer l'épingle" class="w-8 h-8 rounded-full bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 flex items-center justify-center text-xs font-extrabold transition-colors cursor-pointer">
-                        <span class="pointer-events-none">✕</span>
+                    <button type="button" id="btn-clear-pinned" title="Retirer" class="w-7 h-7 rounded-full bg-emerald-900 hover:bg-red-900 text-emerald-200 hover:text-white flex items-center justify-center text-xs font-extrabold cursor-pointer">
+                        ✕
                     </button>
                 </div>
             </div>
 
-            <!-- Bandeau horaire dynamique très arrondi avec illustrations SVG -->
-            <div id="sas-banner" class="bg-white rounded-3xl border-2 border-sky-200 shadow-soft overflow-hidden">
-                <!-- Navigation pilules des 4 SAS -->
-                <div class="p-2.5 bg-sky-50/90 border-b border-sky-200/80 grid grid-cols-4 gap-1.5">
-                    <button type="button" data-sas-step="1600" id="step-1600" class="py-2.5 px-2 rounded-full text-xs font-extrabold transition-all cursor-pointer">16h00</button>
-                    <button type="button" data-sas-step="1800" id="step-1800" class="py-2.5 px-2 rounded-full text-xs font-extrabold transition-all cursor-pointer">18h00</button>
-                    <button type="button" data-sas-step="1900" id="step-1900" class="py-2.5 px-2 rounded-full text-xs font-extrabold transition-all cursor-pointer">19h00</button>
-                    <button type="button" data-sas-step="1930" id="step-1930" class="py-2.5 px-2 rounded-full text-xs font-extrabold transition-all cursor-pointer">19h30</button>
-                </div>
-
-                <!-- Contenu dynamique + Illustration SVG organique -->
-                <div id="sas-content" class="p-5 sm:p-7">
-                    <!-- Injecté dynamiquement par JS -->
-                </div>
-            </div>
-
-            <!-- 4 Grands Boutons d'État d'Esprit avec Illustrations SVG sur mesure -->
-            <div class="space-y-3.5">
-                <div class="flex items-center justify-between px-2">
-                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Aiguillage immédiat</h2>
-                    <span class="text-xs font-extrabold text-blue-800 bg-white px-3.5 py-1 rounded-full border border-sky-200 shadow-2xs">1 tap = 1 protocole</span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Bouton 1 : Surcharge nerveuse -->
-                    <button type="button" data-action-modal="surcharge" class="group text-left bg-white hover:bg-sky-50/90 active:scale-[0.98] rounded-3xl p-5 border-2 border-sky-200 hover:border-blue-600 shadow-card transition-all flex items-center gap-4 cursor-pointer">
-                        <div class="w-16 h-16 rounded-2xl bg-sky-100 border border-sky-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform pointer-events-none">
-                            <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
-                                <circle cx="32" cy="32" r="26" fill="#DBEAFE"/>
-                                <path d="M14 28C19 22 25 22 30 28C35 34 41 34 46 28C48 26 50 25 52 25" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-                                <path d="M12 37C17 31 23 31 28 37C33 43 39 43 44 37C47 34 50 33 52 34" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
-                                <circle cx="44" cy="18" r="4" fill="#38BDF8"/>
-                            </svg>
-                        </div>
-                        <div class="pointer-events-none">
-                            <h3 class="font-extrabold text-slate-900 text-base">Surcharge nerveuse</h3>
-                            <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">Tes 12 gestes simples de décompression + minuteurs + ancrage.</p>
-                        </div>
-                    </button>
-
-                    <!-- Bouton 2 : Faux signal de faim -->
-                    <button type="button" data-action-modal="faim" class="group text-left bg-white hover:bg-sky-50/90 active:scale-[0.98] rounded-3xl p-5 border-2 border-sky-200 hover:border-blue-600 shadow-card transition-all flex items-center gap-4 cursor-pointer">
-                        <div class="w-16 h-16 rounded-2xl bg-blue-100 border border-blue-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform pointer-events-none">
-                            <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
-                                <circle cx="32" cy="32" r="26" fill="#E0F2FE"/>
-                                <path d="M12 42C20 42 23 18 32 18C41 18 43 42 52 42" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-                                <line x1="14" y1="46" x2="50" y2="46" stroke="#0284C7" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
-                                <circle cx="32" cy="18" r="4" fill="#16A34A"/>
-                            </svg>
-                        </div>
-                        <div class="pointer-events-none">
-                            <h3 class="font-extrabold text-slate-900 text-base">Faux signal de faim</h3>
-                            <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">Déconstruction biochimique + minuteur 15 min de satiété.</p>
-                        </div>
-                    </button>
-
-                    <!-- Bouton 3 : Shoot de dopamine -->
-                    <button type="button" data-action-modal="dopamine" class="group text-left bg-white hover:bg-sky-50/90 active:scale-[0.98] rounded-3xl p-5 border-2 border-sky-200 hover:border-blue-600 shadow-card transition-all flex items-center gap-4 cursor-pointer">
-                        <div class="w-16 h-16 rounded-2xl bg-cyan-100 border border-cyan-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform pointer-events-none">
-                            <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
-                                <circle cx="32" cy="32" r="26" fill="#CFFAFE"/>
-                                <path d="M22 18H42L39 46C38.8 47.7 37.4 49 35.7 49H28.3C26.6 49 25.2 47.7 25 46L22 18Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="3" stroke-linejoin="round"/>
-                                <path d="M23.5 29H40.5" stroke="#38BDF8" stroke-width="3"/>
-                                <circle cx="30" cy="37" r="2" fill="#1D4ED8"/>
-                                <circle cx="35" cy="41" r="1.8" fill="#1D4ED8"/>
-                                <circle cx="44" cy="17" r="4.5" fill="#16A34A"/>
-                            </svg>
-                        </div>
-                        <div class="pointer-events-none">
-                            <h3 class="font-extrabold text-slate-900 text-base">Shoot de dopamine</h3>
-                            <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">Contradiction alcool/sucre + boisson sensorielle intense.</p>
-                        </div>
-                    </button>
-
-                    <!-- Bouton 4 : Batterie zéro -->
-                    <button type="button" data-action-modal="batterie" class="group text-left bg-white hover:bg-sky-50/90 active:scale-[0.98] rounded-3xl p-5 border-2 border-sky-200 hover:border-blue-600 shadow-card transition-all flex items-center gap-4 cursor-pointer">
-                        <div class="w-16 h-16 rounded-2xl bg-indigo-100 border border-indigo-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform pointer-events-none">
-                            <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
-                                <circle cx="32" cy="32" r="26" fill="#E0E7FF"/>
-                                <path d="M16 32H48C48 41.9 40.8 49 32 49C23.2 49 16 41.9 16 32Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"/>
-                                <path d="M23 26C23 23 26 21 26 18" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
-                                <path d="M32 25C32 22 35 20 35 17" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
-                                <path d="M41 26C41 23 44 21 44 18" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
-                            </svg>
-                        </div>
-                        <div class="pointer-events-none">
-                            <h3 class="font-extrabold text-slate-900 text-base">Batterie zéro</h3>
-                            <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">Pioche directement dans tes vrais repas habituels.</p>
-                        </div>
-                    </button>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- =============================================================== -->
-        <!-- ONGLET 2 : MES PILIERS (4 PILIERS DE REPROGRAMMATION)           -->
-        <!-- =============================================================== -->
-        <section id="tab-pillars" class="tab-content space-y-6">
-
-            <!-- PILIER 1 : Ancrage du psy -->
-            <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-card space-y-4">
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-blue-100 border border-blue-200 text-cobalt flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Pilier 1</span>
-                            <h2 class="font-extrabold text-slate-900 text-base">Ancrage de détente (Psy)</h2>
-                            <p class="text-xs text-slate-600 font-medium">À activer dès le point de bascule avant d'entrer en cuisine.</p>
-                        </div>
+            <!-- SÉLECTEUR DE CRÉNEAU HORAIRE + CARTE SAS -->
+            <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sky-100 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="grid grid-cols-4 gap-1 bg-ice p-1 rounded-full border border-sky-200 flex-1">
+                        <button type="button" id="step-1600" data-sas-step="1600" class="py-2.5 px-2 rounded-full text-xs font-bold text-slate-600 hover:bg-white transition-all cursor-pointer">16h00</button>
+                        <button type="button" id="step-1800" data-sas-step="1800" class="py-2.5 px-2 rounded-full text-xs font-bold text-slate-600 hover:bg-white transition-all cursor-pointer">18h00</button>
+                        <button type="button" id="step-1900" data-sas-step="1900" class="py-2.5 px-2 rounded-full text-xs font-bold text-slate-600 hover:bg-white transition-all cursor-pointer">19h00</button>
+                        <button type="button" id="step-1930" data-sas-step="1930" class="py-2.5 px-2 rounded-full text-xs font-bold text-slate-600 hover:bg-white transition-all cursor-pointer">19h30</button>
                     </div>
-                    <span id="anchor-recharge-badge" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-emerald-50 text-emerald-900 border border-emerald-300 px-3.5 py-1.5 rounded-full">
+                    <select id="sas-selector" aria-label="Mode horaire" class="text-xs font-extrabold bg-ice border border-sky-200 text-blue-900 rounded-full px-3 py-2.5 cursor-pointer focus:outline-none">
+                        <option value="auto">Auto</option>
+                        <option value="1600">16h00</option>
+                        <option value="1800">18h00</option>
+                        <option value="1900">19h00</option>
+                        <option value="1930">19h30</option>
+                    </select>
+                </div>
+
+                <div id="sas-content"></div>
+            </section>
+
+            <!-- AIGUILLAGE IMMÉDIAT (4 BESOINS) -->
+            <section class="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-3.5 text-white">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Aiguillage immédiat</h3>
+                    <button type="button" id="btn-open-loop" class="text-xs font-extrabold text-sky-300 hover:text-white underline cursor-pointer">
+                        Mode Boucle →
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="button" data-action-modal="surcharge" class="p-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition-all space-y-1 cursor-pointer">
+                        <span class="text-xs font-extrabold text-sky-400 pointer-events-none">Surcharge nerveuse</span>
+                        <p class="text-xs text-slate-300 font-medium pointer-events-none">Décompression & minuteur calme</p>
+                    </button>
+
+                    <button type="button" data-action-modal="faim" class="p-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition-all space-y-1 cursor-pointer">
+                        <span class="text-xs font-extrabold text-sky-400 pointer-events-none">Faux signal de faim</span>
+                        <p class="text-xs text-slate-300 font-medium pointer-events-none">Satiété 15 min & ancrage</p>
+                    </button>
+
+                    <button type="button" data-action-modal="dopamine" class="p-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition-all space-y-1 cursor-pointer">
+                        <span class="text-xs font-extrabold text-sky-400 pointer-events-none">Shoot de dopamine</span>
+                        <p class="text-xs text-slate-300 font-medium pointer-events-none">Boisson tonique & idée opposée</p>
+                    </button>
+
+                    <button type="button" data-action-modal="batterie" class="p-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition-all space-y-1 cursor-pointer">
+                        <span class="text-xs font-extrabold text-sky-400 pointer-events-none">Batterie à zéro</span>
+                        <p class="text-xs text-slate-300 font-medium pointer-events-none">Tirer un vrai repas au sort</p>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- =================================================================== -->
+        <!-- ONGLET 2 : MES 4 PILIERS                                            -->
+        <!-- =================================================================== -->
+        <section id="tab-piliers" class="tab-content space-y-5">
+
+            <!-- PILIER 1 : ANCRAGE SENSORIEL -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sky-100 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-900 bg-sky-100 border border-sky-300 px-3 py-1 rounded-full">
+                        Pilier 1 · Ancrage sensoriel
+                    </span>
+                    <span id="anchor-recharge-badge" class="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
                         1 / 3 recharges cette semaine
                     </span>
                 </div>
 
-                <div class="space-y-3.5">
+                <div class="space-y-3">
                     <div>
-                        <label for="anchor-gesture-input" class="block text-xs font-extrabold text-slate-800 mb-1.5">Mon geste physique déclencheur</label>
-                        <input id="anchor-gesture-input" type="text" class="w-full text-sm font-semibold bg-ice border-2 border-sky-200 rounded-2xl px-4 py-3 text-slate-900 focus:outline-none focus:border-cobalt" placeholder="Décris le geste installé avec ton psy...">
+                        <label for="anchor-gesture-input" class="block text-xs font-extrabold text-slate-700 mb-1">Geste déclencheur</label>
+                        <input id="anchor-gesture-input" type="text" class="w-full text-xs sm:text-sm font-semibold bg-ice border border-sky-300 rounded-2xl px-4 py-2.5 text-slate-900 focus:outline-none focus:border-cobalt">
                     </div>
                     <div>
-                        <label for="anchor-scene-input" class="block text-xs font-extrabold text-slate-800 mb-1.5">Ma scène mentale de calme & sécurité</label>
-                        <textarea id="anchor-scene-input" rows="2" class="w-full text-sm font-medium bg-ice border-2 border-sky-200 rounded-2xl px-4 py-3 text-slate-900 focus:outline-none focus:border-cobalt" placeholder="Sensations physiques de relâchement profond..."></textarea>
+                        <label for="anchor-scene-input" class="block text-xs font-extrabold text-slate-700 mb-1">Scène mentale associée</label>
+                        <textarea id="anchor-scene-input" rows="2" class="w-full text-xs sm:text-sm font-semibold bg-ice border border-sky-300 rounded-2xl px-4 py-2.5 text-slate-900 focus:outline-none focus:border-cobalt"></textarea>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-                    <button type="button" id="btn-save-anchor" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-emeraldOk hover:bg-green-700 text-white px-5 py-3 rounded-full shadow-2xs transition-colors cursor-pointer">
-                        <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        <span class="pointer-events-none">Enregistrer</span>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="btn-save-anchor" class="bg-emeraldOk hover:bg-green-700 text-white text-xs font-extrabold px-5 py-2.5 rounded-full cursor-pointer">
+                        Enregistrer l'ancrage
                     </button>
-                    <button type="button" id="btn-recharge-anchor" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-cobalt hover:bg-blue-800 text-white px-5 py-3 rounded-full shadow-2xs transition-colors cursor-pointer">
-                        <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                        <span class="pointer-events-none">Recharger au calme (+1)</span>
+                    <button type="button" id="btn-recharge-anchor" class="bg-sky-100 hover:bg-sky-200 text-blue-900 border border-sky-300 text-xs font-extrabold px-4 py-2.5 rounded-full cursor-pointer">
+                        +1 Recharge au calme
                     </button>
                 </div>
             </div>
 
-            <!-- PILIER 2 : 2 Idées Opposées / Reconsolidation -->
-            <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-card space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-sky-100 border border-sky-200 text-cobalt flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Pilier 2</span>
-                            <h2 class="font-extrabold text-slate-900 text-base">2 Idées Opposées (Reconsolidation)</h2>
-                            <p class="text-xs text-slate-600 font-medium">Percuter l'illusion réflexe avec la vérité physiologique.</p>
-                        </div>
-                    </div>
-                    <button type="button" id="btn-open-loop" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-cobalt hover:bg-blue-800 text-white px-4 py-2.5 rounded-full shadow-2xs transition-colors cursor-pointer">
-                        <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
-                        <span class="pointer-events-none">Lancer Mode Boucle</span>
-                    </button>
-                </div>
-
-                <div id="contradictions-list" class="space-y-3">
-                    <!-- Injecté par JS -->
-                </div>
-
-                <div class="bg-ice p-4 rounded-2xl border-2 border-sky-200/80 space-y-2.5">
-                    <p class="text-xs font-extrabold text-slate-800">Ajouter une paire de contradiction</p>
-                    <input id="new-illusion-input" type="text" placeholder="Pensée réflexe (ex: J'ai besoin de manger pour décompresser)" class="w-full text-xs font-medium bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-cobalt">
-                    <input id="new-reality-input" type="text" placeholder="Vérité opposée (ex: Manger en surplus alourdit mon système nerveux)" class="w-full text-xs font-medium bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-cobalt">
-                    <button type="button" id="btn-add-contradiction" class="w-full text-xs font-extrabold bg-cobalt hover:bg-blue-800 text-white py-3 rounded-full transition-colors cursor-pointer">
-                        Ajouter cette contradiction
-                    </button>
-                </div>
-            </div>
-
-            <!-- PILIER 3 : Voir le mauvais côté / Déconstruction biochimique -->
-            <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-card space-y-4">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-cyan-100 border border-cyan-200 text-cyan-800 flex items-center justify-center shrink-0">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Pilier 3</span>
-                        <h2 class="font-extrabold text-slate-900 text-base">Voir le mauvais côté (Déconstruction)</h2>
-                        <p class="text-xs text-slate-600 font-medium">Réalité biochimique brute derrière l'emballage émotionnel.</p>
-                    </div>
-                </div>
-
-                <div id="deconstruction-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <!-- Injecté par JS -->
-                </div>
-
-                <div class="bg-ice p-4 rounded-2xl border-2 border-sky-200/80 space-y-2.5">
-                    <p class="text-xs font-extrabold text-slate-800">Nouvelle fiche biochimique</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input id="new-food-name" type="text" placeholder="Aliment / Réflexe (ex: Grignoter debout)" class="text-xs font-medium bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-cobalt">
-                        <input id="new-food-impact" type="text" placeholder="Coût brut (IG, fatigue, sommeil haché...)" class="text-xs font-medium bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-cobalt">
-                    </div>
-                    <button type="button" id="btn-add-deconstruction" class="w-full text-xs font-extrabold bg-ocean hover:bg-blue-800 text-white py-3 rounded-full transition-colors cursor-pointer">
-                        Enregistrer la fiche
-                    </button>
-                </div>
-            </div>
-
-            <!-- PILIER 4 : Sas de décompression nerveuse & Essentiels de placard -->
-            <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-card space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-800 flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Pilier 4</span>
-                            <h2 class="font-extrabold text-slate-900 text-base">Sas de Décompression & Essentiels Placard</h2>
-                            <p class="text-xs text-slate-600 font-medium">Tes 12 gestes simples avant le dîner + 8 incontournables anti-craquage.</p>
-                        </div>
-                    </div>
-                    <span id="essentials-count" class="text-xs font-extrabold text-emerald-900 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-300">
-                        8/8 en stock
+            <!-- PILIER 2 : 2 IDÉES OPPOSÉES -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sky-100 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-900 bg-sky-100 border border-sky-300 px-3 py-1 rounded-full">
+                        Pilier 2 · 2 Idées opposées
                     </span>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                    <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
-                        <p class="font-extrabold text-blue-900">Eau & chaleur</p>
-                        <p class="text-slate-600 mt-1">Bain, douche chaude, se laver les mains lentement à l'eau chaude.</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
-                        <p class="font-extrabold text-blue-900">Pause & confort</p>
-                        <p class="text-slate-600 mt-1">Mettre son pyjama, s'enrouler dans un plaid, s'allonger 5 min sans tel.</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
-                        <p class="font-extrabold text-blue-900">Air & calme</p>
-                        <p class="text-slate-600 mt-1">Sortir 3 min, regarder dehors 2 min, boire une infusion/citron pétillant, lire, respirer.</p>
-                    </div>
-                </div>
+                <div id="contradictions-list" class="space-y-2.5"></div>
 
-                <!-- Mini check-list des 8 incontournables -->
-                <div class="space-y-2">
-                    <p class="text-xs font-extrabold text-slate-800">Filet de sécurité placard (à garder toujours en stock) :</p>
-                    <div id="essentials-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <!-- Injecté par JS -->
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- =============================================================== -->
-        <!-- ONGLET 3 : SUIVI (VALIDATION DU JOUR & HISTORIQUE DATÉ)         -->
-        <!-- =============================================================== -->
-        <section id="tab-tracking" class="tab-content space-y-6">
-
-            <!-- Carte de validation du jour -->
-            <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-card space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-800 flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Renforcement neuronal · Zéro balance</span>
-                            <h2 class="font-extrabold text-slate-900 text-base">Valider une journée</h2>
-                            <p class="text-xs text-slate-600 font-medium">Ancre le lien direct entre ta régulation du soir et ton énergie.</p>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                        <label for="tracking-date-input" class="text-xs font-extrabold text-slate-700 shrink-0">Date :</label>
-                        <input id="tracking-date-input" type="date" class="min-w-[185px] w-full sm:w-auto text-xs font-extrabold bg-ice border-2 border-sky-200 rounded-full px-4 py-2 text-slate-900 focus:outline-none focus:border-cobalt">
-                    </div>
-                </div>
-
-                <!-- 3 Interrupteurs de gain neurologique -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <button type="button" data-tracking-toggle="dinnerCap" id="btn-track-dinnerCap" class="p-4 rounded-2xl border-2 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer">
-                        <div class="pointer-events-none">
-                            <p class="text-xs font-extrabold">Cap dîner tenu</p>
-                            <p class="text-[11px] opacity-80 mt-0.5">Assiette posée, zéro surplus</p>
-                        </div>
-                        <span id="icon-track-dinnerCap" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 pointer-events-none"></span>
-                    </button>
-
-                    <button type="button" data-tracking-toggle="calmEvening" id="btn-track-calmEvening" class="p-4 rounded-2xl border-2 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer">
-                        <div class="pointer-events-none">
-                            <p class="text-xs font-extrabold">Calme nerveux au coucher</p>
-                            <p class="text-[11px] opacity-80 mt-0.5">Système nerveux apaisé</p>
-                        </div>
-                        <span id="icon-track-calmEvening" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 pointer-events-none"></span>
-                    </button>
-
-                    <button type="button" data-tracking-toggle="clearMorning" id="btn-track-clearMorning" class="p-4 rounded-2xl border-2 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer">
-                        <div class="pointer-events-none">
-                            <p class="text-xs font-extrabold">Clarté mentale au réveil</p>
-                            <p class="text-[11px] opacity-80 mt-0.5">Batterie exécutive rechargée</p>
-                        </div>
-                        <span id="icon-track-clearMorning" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 pointer-events-none"></span>
-                    </button>
-                </div>
-
-                <!-- Note courte optionnelle -->
-                <div class="flex flex-col sm:flex-row gap-2.5">
-                    <input id="tracking-note-input" type="text" placeholder="Note rapide optionnelle (ex: Bain à 18h + ancrage plage)..." class="flex-1 text-xs font-medium bg-ice border-2 border-sky-200 rounded-full px-4 py-3 text-slate-900 focus:outline-none focus:border-cobalt">
-                    <button type="button" id="btn-save-tracking-day" class="bg-emeraldOk hover:bg-green-700 active:scale-[0.98] text-white text-xs sm:text-sm font-extrabold px-6 py-3 rounded-full shadow-md transition-all shrink-0 cursor-pointer">
-                        ✓ Enregistrer dans l'historique
+                <div class="pt-2 border-t border-sky-100 space-y-2">
+                    <input id="new-illusion-input" type="text" placeholder="Idée réflexe (illusion)..." class="w-full text-xs font-semibold bg-ice border border-sky-300 rounded-full px-4 py-2 text-slate-900 focus:outline-none focus:border-cobalt">
+                    <input id="new-reality-input" type="text" placeholder="Idée opposée (réalité)..." class="w-full text-xs font-semibold bg-ice border border-sky-300 rounded-full px-4 py-2 text-slate-900 focus:outline-none focus:border-cobalt">
+                    <button type="button" id="btn-add-contradiction" class="bg-cobalt hover:bg-blue-800 text-white text-xs font-extrabold px-5 py-2.5 rounded-full cursor-pointer">
+                        + Ajouter une paire
                     </button>
                 </div>
             </div>
 
-            <!-- Historique chronologique des jours validés -->
-            <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-card space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <h3 class="font-extrabold text-slate-900 text-base">Historique des jours validés</h3>
-                        <p class="text-xs text-slate-600 font-medium">Tes preuves concrètes de régulation nerveuse et alimentaire.</p>
-                    </div>
-                    <span id="history-total-badge" class="text-xs font-extrabold bg-blue-100 text-blue-900 border border-blue-300 px-3.5 py-1.5 rounded-full">
-                        0 jour validé
+            <!-- PILIER 3 : DÉCONSTRUCTION BIOCHIMIQUE -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sky-100 space-y-4">
+                <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-blue-900 bg-sky-100 border border-sky-300 px-3 py-1 rounded-full">
+                    Pilier 3 · Déconstruction biochimique
+                </span>
+
+                <div id="deconstruction-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+                <div class="pt-2 border-t border-sky-100 space-y-2">
+                    <input id="new-food-name" type="text" placeholder="Aliment ou habitude..." class="w-full text-xs font-semibold bg-ice border border-sky-300 rounded-full px-4 py-2 text-slate-900 focus:outline-none focus:border-cobalt">
+                    <input id="new-food-impact" type="text" placeholder="Impact réel sur le cerveau et le sommeil..." class="w-full text-xs font-semibold bg-ice border border-sky-300 rounded-full px-4 py-2 text-slate-900 focus:outline-none focus:border-cobalt">
+                    <button type="button" id="btn-add-deconstruction" class="bg-cobalt hover:bg-blue-800 text-white text-xs font-extrabold px-5 py-2.5 rounded-full cursor-pointer">
+                        + Ajouter une fiche
+                    </button>
+                </div>
+            </div>
+
+            <!-- PILIER 4 : ESSENTIELS ANTI-IMPULSION EN STOCK -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sky-100 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-900 bg-sky-100 border border-sky-300 px-3 py-1 rounded-full">
+                        Pilier 4 · Essentiels en stock
                     </span>
+                    <span id="essentials-count" class="text-xs font-extrabold text-blue-900"></span>
                 </div>
 
-                <div id="tracking-history-list" class="space-y-3">
-                    <!-- Injecté par JS -->
-                </div>
+                <div id="essentials-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </div>
-
         </section>
 
-    </main>
+        <!-- =================================================================== -->
+        <!-- ONGLET 3 : SUIVI & HISTORIQUE                                       -->
+        <!-- =================================================================== -->
+        <section id="tab-suivi" class="tab-content space-y-5">
 
-    <!-- =================================================================== -->
-    <!-- MODALE INTERACTIVE PLEIN ÉCRAN (CHOIX DÎNER, MINUTEURS, BOUCLE)     -->
-    <!-- =================================================================== -->
-    <div id="action-modal" data-modal-backdrop="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
-        <div id="modal-card" class="bg-white w-full max-w-lg rounded-3xl border-2 border-sky-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div class="px-5 py-4 bg-sky-50/95 border-b border-sky-200 flex items-center justify-between gap-3 shrink-0">
-                <h3 id="modal-title" class="font-extrabold text-slate-900 text-base sm:text-lg truncate">Protocole</h3>
-                <button type="button" id="btn-close-modal" data-close-modal="true" aria-label="Fermer la fenêtre" class="w-9 h-9 rounded-full bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 border border-sky-200 flex items-center justify-center font-extrabold text-sm transition-colors shrink-0 cursor-pointer">
-                    <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sky-100 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Bilan du soir</h2>
+                    <input id="tracking-date-input" type="date" class="text-xs font-extrabold bg-ice border border-sky-300 rounded-full px-3.5 py-2 text-slate-900 focus:outline-none">
+                </div>
+
+                <div class="space-y-2.5">
+                    <button type="button" id="btn-track-dinnerCap" data-tracking-toggle="dinnerCap" class="w-full p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer">
+                        <span class="text-xs sm:text-sm font-extrabold pointer-events-none">Cap du dîner tenu (assiette posée, pas de rab)</span>
+                        <span id="icon-track-dinnerCap" class="w-7 h-7 rounded-full bg-emeraldOk text-white flex items-center justify-center shrink-0 font-extrabold text-xs pointer-events-none">✓</span>
+                    </button>
+
+                    <button type="button" id="btn-track-calmEvening" data-tracking-toggle="calmEvening" class="w-full p-4 rounded-2xl border-2 border-sky-200 bg-ice text-slate-800 hover:bg-sky-50 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer">
+                        <span class="text-xs sm:text-sm font-extrabold pointer-events-none">Calme nerveux au coucher (sas respecté)</span>
+                        <span id="icon-track-calmEvening" class="w-7 h-7 rounded-full bg-white border-2 border-sky-300 flex items-center justify-center shrink-0 pointer-events-none"></span>
+                    </button>
+
+                    <button type="button" id="btn-track-clearMorning" data-tracking-toggle="clearMorning" class="w-full p-4 rounded-2xl border-2 border-sky-200 bg-ice text-slate-800 hover:bg-sky-50 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer">
+                        <span class="text-xs sm:text-sm font-extrabold pointer-events-none">Clarté mentale au réveil</span>
+                        <span id="icon-track-clearMorning" class="w-7 h-7 rounded-full bg-white border-2 border-sky-300 flex items-center justify-center shrink-0 pointer-events-none"></span>
+                    </button>
+                </div>
+
+                <input id="tracking-note-input" type="text" placeholder="Note courte optionnelle..." class="w-full text-xs font-semibold bg-ice border border-sky-300 rounded-full px-4 py-2.5 text-slate-900 focus:outline-none focus:border-cobalt">
+
+                <button type="button" id="btn-save-tracking-day" class="w-full bg-emeraldOk hover:bg-green-700 text-white text-xs sm:text-sm font-extrabold py-3.5 rounded-full shadow-md transition-colors cursor-pointer">
+                    Enregistrer la journée
                 </button>
             </div>
-            <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-4">
-                <!-- Contenu injecté dynamiquement -->
+
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sky-100 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-extrabold text-slate-900">Historique</h3>
+                    <span id="history-total-badge" class="text-xs font-extrabold text-blue-900 bg-sky-100 px-3 py-1 rounded-full">0 jour validé</span>
+                </div>
+                <div id="tracking-history-list" class="space-y-2.5"></div>
             </div>
+        </section>
+
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODALE D'ACTION POLYVALENTE                                         -->
+    <!-- =================================================================== -->
+    <div id="action-modal" data-modal-backdrop="true" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-sky-200 shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 bg-ice border-b border-sky-200 flex items-center justify-between gap-3 shrink-0">
+                <h3 id="modal-title" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">Action</h3>
+                <button type="button" data-close-modal="true" aria-label="Fermer" class="w-8 h-8 rounded-full bg-white hover:bg-sky-100 border border-sky-300 text-slate-700 flex items-center justify-center font-extrabold text-xs shrink-0 cursor-pointer">
+                    <span class="pointer-events-none">✕</span>
+                </button>
+            </div>
+            <div id="modal-body" class="p-5 overflow-y-auto space-y-4"></div>
         </div>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- TOAST DE CONFIRMATION DISCRET                                       -->
-    <!-- =================================================================== -->
-    <div id="toast" class="fixed top-28 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 bg-slate-900 text-white text-xs font-extrabold px-5 py-3 rounded-full shadow-lg border border-sky-400/40 whitespace-nowrap">
-        Enregistré
-    </div>
+    <!-- TOAST DE CONFIRMATION -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white border border-blue-500 text-xs font-extrabold px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
     <!-- =================================================================== -->
-    <!-- BLOC JSON SÉCURISÉ : TOUTES LES DONNÉES INITIALES (ZÉRO APOSTROPHE)  -->
+    <!-- BLOC JSON SÉCURISÉ : TOUTES LES DONNÉES INITIALES                   -->
     <!-- =================================================================== -->
     <script id="app-seed-data" type="application/json">
     {
@@ -747,7 +506,7 @@
     </script>
 
     <!-- =================================================================== -->
-    <!-- LOGIQUE JAVASCRIPT ROBUSTE (DÉLÉGATION D'ÉVÉNEMENTS & HISTORIQUE)   -->
+    <!-- LOGIQUE JAVASCRIPT ROBUSTE                                          -->
     <!-- =================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -844,11 +603,11 @@
 
             function escapeHTML(str) {
                 return String(str)
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;")
-                    .replace(/'/g, "&#039;");
+                    .replace(/&/g, "&")
+                    .replace(/</g, "<")
+                    .replace(/>/g, ">")
+                    .replace(/"/g, """)
+                    .replace(/'/g, "'");
             }
 
             function showToast(msg) {
@@ -858,7 +617,6 @@
                 setTimeout(() => toast.classList.add('opacity-0'), 2400);
             }
 
-            // Enregistrement du Service Worker PWA
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', () => {
                     navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -871,9 +629,6 @@
                 document.getElementById('pwa-install-banner').classList.remove('hidden');
             });
 
-            // =====================================================================
-            // ILLUSTRATIONS SVG ORGANIQUES POUR LES 4 SAS HORAIRES
-            // =====================================================================
             const sasIllustrations = {
                 '1600': `
                     <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 animate-float" fill="none">
@@ -908,9 +663,6 @@
                     </svg>`
             };
 
-            // =====================================================================
-            // DONNÉES DES 4 SAS HORAIRES
-            // =====================================================================
             const sasData = {
                 '1600': {
                     badge: "SAS 1 · 16h00 — ANTICIPATION & COLLATION",
@@ -1128,10 +880,8 @@
                             `DESCRIPTION:${r.message}`,
                             'END:VALARM',
                             'END:VEVENT'
-                        ].join('
-');
-                    }).join('
-');
+                        ].join('\r\n');
+                    }).join('\r\n');
 
                 const cal = [
                     'BEGIN:VCALENDAR',
@@ -1139,8 +889,7 @@
                     'PRODID:-//Sas 19h30//FR',
                     vevents,
                     'END:VCALENDAR'
-                ].join('
-');
+                ].join('\r\n');
 
                 const blob = new Blob([cal], { type: 'text/calendar;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
@@ -1201,7 +950,7 @@
                 document.getElementById(`tab-${tabId}`).classList.add('active');
 
                 document.querySelectorAll('.nav-btn').forEach(btn => {
-                    btn.className = "nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full text-slate-700 hover:bg-white/80 font-extrabold text-xs transition-all cursor-pointer";
+                    btn.className = "nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full text-slate-300 hover:bg-slate-800 font-extrabold text-xs transition-all cursor-pointer";
                 });
                 const activeBtn = document.getElementById(`nav-${tabId}`);
                 activeBtn.className = "nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full bg-cobalt text-white font-extrabold text-xs shadow-2xs transition-all cursor-pointer";
@@ -1209,9 +958,6 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
-            // =====================================================================
-            // GESTION DES MINUTEURS
-            // =====================================================================
             function clearTimer() {
                 if (timerInterval) {
                     clearInterval(timerInterval);
@@ -1260,9 +1006,6 @@
                 el.textContent = `${m}:${s}`;
             }
 
-            // =====================================================================
-            // MODALES INTERACTIVES
-            // =====================================================================
             function openModalShell(titleText) {
                 clearTimer();
                 const modal = document.getElementById('action-modal');
@@ -1418,9 +1161,6 @@
                 `;
             }
 
-            // =====================================================================
-            // SÉLECTEUR DE REPAS (BATTERIE ZÉRO & BOUTON 16H00)
-            // =====================================================================
             function getFilteredMeals() {
                 return appState.meals.filter(m => {
                     if (activeMealFilter === 'express' && !m.express) return false;
@@ -1428,8 +1168,8 @@
                     if (activeMealFilter === 'dairyFree' && !m.noCheese) return false;
 
                     if (mealSearchQuery.trim() !== '') {
-                        const q = mealSearchQuery.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-                        const target = m.title.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+                        const q = mealSearchQuery.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                        const target = m.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
                         if (!target.includes(q)) return false;
                     }
                     return true;
@@ -1486,7 +1226,6 @@
                             </span>
                         </div>
 
-                        <!-- Filtres 1-tap en pilules -->
                         <div class="flex flex-wrap gap-1.5">
                             ${filterButtons.map(btn => `
                                 <button type="button" data-meal-filter="${btn.key}" class="text-xs font-extrabold px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${activeMealFilter === btn.key ? 'bg-cobalt text-white shadow-2xs' : 'bg-ice text-slate-700 border border-sky-200 hover:bg-sky-100'}">
@@ -1496,7 +1235,6 @@
                         </div>
 
                         ${selectedMeal ? `
-                            <!-- Carte Repas Tiré au Sort + Bouton Supprimer -->
                             <div class="p-5 rounded-3xl bg-gradient-to-br from-white to-sky-50 border-2 border-blue-400 shadow-soft space-y-3.5">
                                 <div class="flex items-start justify-between gap-2">
                                     <div class="flex flex-wrap items-center gap-1.5">
@@ -1542,7 +1280,6 @@
                             </div>
                         `}
 
-                        <!-- Bouton Autre idée & Validation pour ce soir -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                             <button type="button" id="btn-draw-meal" class="w-full bg-cobalt hover:bg-blue-800 active:scale-[0.98] text-white text-xs sm:text-sm font-extrabold py-3.5 px-4 rounded-full shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
                                 <span>↻ Autre idée</span>
@@ -1552,7 +1289,6 @@
                             </button>
                         </div>
 
-                        <!-- Tiroir de gestion : parcourir, supprimer, ajouter ou restaurer -->
                         <div class="pt-1">
                             <button type="button" id="btn-toggle-meal-drawer" class="w-full py-2.5 px-4 rounded-full bg-ice hover:bg-sky-100 text-blue-900 border border-sky-300 text-xs font-extrabold flex items-center justify-center gap-2 transition-colors cursor-pointer">
                                 <span>${isMealDrawerOpen ? '▲ Masquer la gestion des repas' : `▼ Parcourir / chercher dans mes ${pool.length} repas`}</span>
@@ -1575,7 +1311,6 @@
                                         ${renderMealDrawerItems(pool)}
                                     </div>
 
-                                    <!-- Ajout d'un nouveau repas habituel -->
                                     <div class="pt-2.5 border-t border-sky-200 space-y-2">
                                         <p class="text-[11px] font-extrabold text-slate-800">Ajouter un repas habituel</p>
                                         <input id="new-meal-title-input" type="text" placeholder="Nom du repas..." class="w-full text-xs font-semibold bg-white border border-sky-300 rounded-full px-4 py-2 text-slate-900 focus:outline-none focus:border-cobalt">
@@ -1603,9 +1338,6 @@
                 `;
             }
 
-            // =====================================================================
-            // MODE BOUCLE INTENSIVE (PILIER 2 : 2 IDÉES OPPOSÉES)
-            // =====================================================================
             function openLoopModal() {
                 const body = openModalShell("Mode Boucle · 2 Idées Opposées");
                 loopIndex = 0;
@@ -1648,9 +1380,6 @@
                 `;
             }
 
-            // =====================================================================
-            // RENDU DE L'ONGLET 2 (MES 4 PILIERS)
-            // =====================================================================
             function renderPillars() {
                 document.getElementById('anchor-gesture-input').value = appState.anchor.gesture;
                 document.getElementById('anchor-scene-input').value = appState.anchor.scene;
@@ -1700,9 +1429,6 @@
                 `).join('');
             }
 
-            // =====================================================================
-            // RENDU DE L'ONGLET 3 (SUIVI & HISTORIQUE DATÉ)
-            // =====================================================================
             function formatFrenchDate(isoDate) {
                 try {
                     const [year, month, day] = isoDate.split('-').map(Number);
@@ -1726,11 +1452,11 @@
                     if (!btn || !icon) return;
 
                     if (isActive) {
-                        btn.className = "p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer";
+                        btn.className = "w-full p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer";
                         icon.className = "w-7 h-7 rounded-full bg-emeraldOk text-white flex items-center justify-center shrink-0 font-extrabold text-xs pointer-events-none";
                         icon.textContent = "✓";
                     } else {
-                        btn.className = "p-4 rounded-2xl border-2 border-sky-200 bg-ice text-slate-800 hover:bg-sky-50 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer";
+                        btn.className = "w-full p-4 rounded-2xl border-2 border-sky-200 bg-ice text-slate-800 hover:bg-sky-50 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer";
                         icon.className = "w-7 h-7 rounded-full bg-white border-2 border-sky-300 flex items-center justify-center shrink-0 pointer-events-none";
                         icon.textContent = "";
                     }
@@ -1780,17 +1506,12 @@
                 }).join('');
             }
 
-            // =====================================================================
-            // DÉLÉGATION GLOBALE DE TOUS LES CLICS & SAISIES
-            // =====================================================================
             document.addEventListener('click', async (e) => {
-                // Fermeture fiable de la modale sur la croix ou sur le fond extérieur
                 if (e.target.closest('[data-close-modal]') || e.target.dataset.modalBackdrop === 'true') {
                     closeActionModal();
                     return;
                 }
 
-                // Installation PWA autonome
                 if (e.target.closest('#btn-install-pwa') && deferredInstallEvent) {
                     deferredInstallEvent.prompt();
                     await deferredInstallEvent.userChoice;
@@ -1799,7 +1520,6 @@
                     return;
                 }
 
-                // Rappels & notifications
                 if (e.target.closest('#btn-open-reminders')) {
                     openRemindersModal();
                     return;
@@ -1839,7 +1559,6 @@
                     return;
                 }
 
-                // Contrôles des minuteurs
                 if (e.target.closest('#btn-timer-toggle')) {
                     toggleTimerPlayPause();
                     return;
@@ -1855,7 +1574,6 @@
                     return;
                 }
 
-                // Sélection d'un créneau SAS (1600, 1800, 1900, 1930)
                 const stepBtn = e.target.closest('[data-sas-step]');
                 if (stepBtn) {
                     document.getElementById('sas-selector').value = stepBtn.dataset.sasStep;
@@ -1863,7 +1581,6 @@
                     return;
                 }
 
-                // Boutons CTA du bandeau SAS
                 const sasCtaBtn = e.target.closest('[data-sas-cta]');
                 if (sasCtaBtn) {
                     const type = sasCtaBtn.dataset.sasCta;
@@ -1875,21 +1592,18 @@
                     return;
                 }
 
-                // Les 4 boutons d'aiguillage immédiat
                 const actionModalBtn = e.target.closest('[data-action-modal]');
                 if (actionModalBtn) {
                     openActionModal(actionModalBtn.dataset.actionModal);
                     return;
                 }
 
-                // Changement d'onglet
                 const tabBtn = e.target.closest('[data-switch-tab]');
                 if (tabBtn) {
                     switchTab(tabBtn.dataset.switchTab);
                     return;
                 }
 
-                // Épinglage du dîner validé sur l'accueil
                 if (e.target.closest('#btn-change-pinned')) {
                     openActionModal('batterie');
                     return;
@@ -1903,7 +1617,6 @@
                     return;
                 }
 
-                // Contrôles Surcharge nerveuse (12 gestes), Dopamine & Mode Boucle
                 if (e.target.closest('#btn-next-gesture')) {
                     gestureIndex = (gestureIndex + 1) % decompressionGestures.length;
                     const chosen = decompressionGestures[gestureIndex];
@@ -1941,7 +1654,6 @@
                     return;
                 }
 
-                // Contrôles du sélecteur de repas
                 const filterBtn = e.target.closest('[data-meal-filter]');
                 if (filterBtn) {
                     activeMealFilter = filterBtn.dataset.mealFilter;
@@ -2047,7 +1759,6 @@
                     return;
                 }
 
-                // Contrôles de l'onglet Mes Piliers
                 if (e.target.closest('#btn-save-anchor')) {
                     appState.anchor.gesture = document.getElementById('anchor-gesture-input').value.trim();
                     appState.anchor.scene = document.getElementById('anchor-scene-input').value.trim();
@@ -2119,7 +1830,6 @@
                     return;
                 }
 
-                // Contrôles de l'onglet Suivi & Historique
                 const trackToggleBtn = e.target.closest('[data-tracking-toggle]');
                 if (trackToggleBtn) {
                     const key = trackToggleBtn.dataset.trackingToggle;
@@ -2164,7 +1874,6 @@
                 }
             });
 
-            // Recherche en direct dans le tiroir des repas
             document.addEventListener('input', (e) => {
                 if (e.target && e.target.id === 'meal-search-input') {
                     mealSearchQuery = e.target.value;
@@ -2180,19 +1889,14 @@
                 }
             });
 
-            // Fermeture de la modale via la touche Échap
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     closeActionModal();
                 }
             });
 
-            // Sélecteur horaire en haut à droite
             document.getElementById('sas-selector').addEventListener('change', renderSasBanner);
 
-            // =====================================================================
-            // INITIALISATION IMMÉDIATE
-            // =====================================================================
             document.getElementById('tracking-date-input').value = getTodayISODate();
             updateClock();
             setInterval(updateClock, 15000);
