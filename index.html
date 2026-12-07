@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2b6cb0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sas 19h30">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Sas 19h30</title>
+<style>
+  :root {
+    --bg: #f3f7fb;
+    --surface: #ffffff;
+    --surface-soft: #eef4fa;
+    --text: #162436;
+    --muted: #56697f;
+    --accent: #2b6cb0;
+    --accent-soft: #dcebfa;
+    --border: #d8e4f0;
+    --success: #1f7a5c;
+    --success-soft: #e3f5ee;
+    --radius: 18px;
+    --radius-sm: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding-top: 68px;
+    padding-bottom: 48px;
+  }
+
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 58px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    z-index: 50;
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+  }
+
+  .nav-tab {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav-tab.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: #bdd6ef;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+
+  .view {
+    display: none;
+  }
+
+  .view.active {
+    display: block;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .card-title {
+    margin: 0 0 8px 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .timeline-slot {
+    border-left: 3px solid var(--accent-soft);
+    padding-left: 14px;
+    margin: 12px 0;
+  }
+
+  .timeline-slot.current {
+    border-left-color: var(--accent);
+  }
+
+  .slot-time {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.92rem;
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    text-align: center;
+  }
+
+  .btn-small {
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    border-radius: 10px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    background: #fcfdff;
+  }
+
+  .list-item.done {
+    background: var(--success-soft);
+    border-color: #b7e2d1;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--muted);
+    margin-left: 6px;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  input[type="time"],
+  textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text);
+    background: #fff;
+  }
+
+  .row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .history-entry {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 25, 40, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #fff;
+    border-radius: var(--radius);
+    max-width: 520px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 18px;
+    border: 1px solid var(--border);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .close-btn {
+    border: none;
+    background: var(--surface-soft);
+    color: var(--text);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .close-btn svg {
+    pointer-events: none;
+  }
+
+  .reminder-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .reminder-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    background: #fcfdff;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Sas 19h30</div>
+  <nav class="nav-tabs" aria-label="Navigation principale">
+    <button type="button" class="nav-tab active" data-tab="today">Aujourd'hui</button>
+    <button type="button" class="nav-tab" data-tab="pillars">Mes Piliers</button>
+    <button type="button" class="nav-tab" data-tab="tracking">Suivi</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- ONGLET 1 : AUJOURD'HUI -->
+  <section id="view-today" class="view active">
+    <div id="install-banner" class="card" style="display:none; background: var(--accent-soft); border-color: #bdd6ef;">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <strong>Installer l'application sur l'écran d'accueil</strong>
+          <div class="muted">Ouverture plein écran autonome avec icône dédiée, sans barre Chrome.</div>
+        </div>
+        <button type="button" class="btn btn-small btn-primary" id="install-app-btn">Installer</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content: space-between; margin-bottom: 6px;">
+        <h2 class="card-title" style="margin:0;">Repères du soir</h2>
+        <button type="button" class="btn btn-small" id="open-reminders-btn">Rappels</button>
+      </div>
+      <div id="timeline-container"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Intervention immédiate</h2>
+      <div class="action-grid">
+        <button type="button" class="btn" data-action="surcharge">Surcharge nerveuse</button>
+        <button type="button" class="btn" data-action="faux_signal">Faux signal de faim</button>
+        <button type="button" class="btn" data-action="dopamine">Shoot de dopamine</button>
+        <button type="button" class="btn" data-action="batterie_zero">Batterie zéro</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Mes vrais repas salés habituels</h2>
+      <div id="pinned-meal-banner" class="muted" style="margin-bottom: 8px;"></div>
+      <div class="chips" id="meal-filters">
+        <button type="button" class="chip active" data-filter="all">Tous (<span id="count-all">0</span>)</button>
+        <button type="button" class="chip" data-filter="express">Express</button>
+        <button type="button" class="chip" data-filter="ig_bas">IG Bas</button>
+        <button type="button" class="chip" data-filter="sans_fromage">Sans fromage</button>
+      </div>
+      <div class="row" style="margin-bottom: 10px;">
+        <input type="text" id="meal-search" placeholder="Filtrer un plat..." style="flex: 1; min-width: 160px;">
+        <button type="button" class="btn btn-small btn-primary" id="open-add-meal-btn">+ Ajouter</button>
+      </div>
+      <div id="meals-list"></div>
+    </div>
+  </section>
+
+  <!-- ONGLET 2 : MES PILIERS -->
+  <section id="view-pillars" class="view">
+    <div class="card">
+      <h2 class="card-title">1. Sas de décompression (18h00 — 12 gestes)</h2>
+      <div id="gestures-list"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">2. Ancrage (19h00 / 19h30)</h2>
+      <p id="anchor-text" style="margin: 6px 0 10px 0;"></p>
+      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+        <span class="muted">Recharges cette semaine : <strong id="recharge-count">0</strong> / 3</span>
+        <button type="button" class="btn btn-small btn-primary" id="add-recharge-btn">+ 1 recharge au calme</button>
+      </div>
+      <textarea id="anchor-input" rows="3"></textarea>
+      <button type="button" class="btn btn-small" id="save-anchor-btn" style="margin-top: 8px;">Enregistrer l'ancrage</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">3. Deux idées opposées (19h30)</h2>
+      <p><strong>Impulsion automatique :</strong> « J'ai besoin de manger ou boire pour relâcher la pression. »</p>
+      <p><strong>Réalité physiologique :</strong> « Ce surplus provoque lourdeur, brouillard mental et sommeil haché. »</p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">4. Déconstruction biochimique</h2>
+      <p><strong>Déclencheur brut :</strong> pic glycémique, graisses lourdes, fatigue résiduelle — sans valeur réconfortante intrinsèque.</p>
+    </div>
+  </section>
+
+  <!-- ONGLET 3 : SUIVI -->
+  <section id="view-tracking" class="view">
+    <div class="card">
+      <h2 class="card-title">Enregistrer une soirée</h2>
+      <div class="row" style="margin-bottom: 10px;">
+        <label for="track-date" class="muted">Date :</label>
+        <input type="date" id="track-date" style="max-width: 240px;">
+      </div>
+      <div class="chips" id="gains-selector">
+        <button type="button" class="chip" data-gain="Soirée calme">Soirée calme</button>
+        <button type="button" class="chip" data-gain="Matin clair">Matin clair</button>
+        <button type="button" class="chip" data-gain="Dîner tenu">Dîner tenu</button>
+      </div>
+      <textarea id="track-note" rows="2" placeholder="Observation courte (optionnel)..." style="margin-bottom: 10px;"></textarea>
+      <button type="button" class="btn btn-primary" id="save-tracking-btn">Enregistrer dans l'historique</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Historique</h2>
+      <div id="history-list"></div>
+    </div>
+  </section>
+</main>
+
+<!-- MODALE -->
+<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box" id="modal-box">
+    <div class="modal-header">
+      <h3 class="card-title" id="modal-title" style="margin: 0;"></h3>
+      <button type="button" class="close-btn" data-close-modal="true" aria-label="Fermer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 3L13 13M13 3L3 13"/>
+        </svg>
+      </button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULT_ANCHOR = "Je tiens mon pouce dans ma main et je visualise une plage depuis mon salon, puis j'y vais : le sable est chaud, la mer douce, j'ai le temps, c'est calme, je suis seule.";
+
+  const DEFAULT_GESTURES = [
+    "Prendre un bain",
+    "Prendre une douche",
+    "Se laver les mains lentement",
+    "Boire une tisane",
+    "Boire de l'eau pétillante fraîche avec du citron",
+    "S'allonger 5 minutes sans téléphone",
+    "Enfiler un pyjama",
+    "Sortir 3 minutes dehors",
+    "S'envelopper dans un plaid",
+    "Regarder dehors pendant 2 minutes",
+    "Lire quelques pages",
+    "Respirer calmement"
+  ];
+
+  const RAW_MEALS = [
+    ["Velouté de potimarron et châtaignes", ["ig_bas", "sans_fromage"]],
+    ["Soupe de légumes maison et lentilles corail", ["express", "ig_bas", "sans_fromage"]],
+    ["Bouillon clair vermicelles, carottes et poulet", ["express", "sans_fromage"]],
+    ["Minestrone de légumes d'hiver aux haricots blancs", ["ig_bas", "sans_fromage"]],
+    ["Velouté de brocolis et pois cassés", ["ig_bas", "sans_fromage"]],
+    ["Soupe poireaux pommes de terre", ["sans_fromage"]],
+    ["Velouté de courge butternut au gingembre", ["ig_bas", "sans_fromage"]],
+    ["Soupe de lentilles vertes et carottes", ["ig_bas", "sans_fromage"]],
+    ["Omelette baveuse aux fines herbes et salade verte", ["express", "ig_bas", "sans_fromage"]],
+    ["Omelette aux champignons de Paris et persil", ["express", "ig_bas", "sans_fromage"]],
+    ["Œufs brouillés crémeux et pain complet grillé", ["express"]],
+    ["Œufs au plat sur lit d'épinards tombés", ["express", "ig_bas", "sans_fromage"]],
+    ["Frittata courgettes et oignons doux", ["ig_bas"]],
+    ["Œufs mollets, haricots verts et vinaigrette moutarde", ["ig_bas", "sans_fromage"]],
+    ["Tarte salée poireaux sans fromage (fond semoule)", ["sans_fromage"]],
+    ["Tarte aux courgettes et tomates sans fromage", ["sans_fromage"]],
+    ["Quiche lorraine maison", []],
+    ["Tarte oignons caramélisés et lardons", ["sans_fromage"]],
+    ["Tarte saumon et poireaux", []],
+    ["Linguine Rummo n°13 à l'ail, huile d'olive et piment", ["express"]],
+    ["Linguine Barilla Al Bronzo sauce tomate basilic", ["express"]],
+    ["Tagliatelles fraîches crème d'Isigny, truffe en bocal et préparation de truffe Lidl", []],
+    ["Carbonara : pâtes, œufs, pecorino et guanciale doré (gras conservé)", []],
+    ["Pâtes aux brocolis et citron", ["express", "sans_fromage"]],
+    ["Pâtes complètes sauce bolognaise maison", ["ig_bas", "sans_fromage"]],
+    ["Coquillettes jambon blanc et petits pois", ["express", "sans_fromage"]],
+    ["Spaghetti aux courgettes et ail", ["express", "sans_fromage"]],
+    ["Pâtes aux épinards et ricotta", []],
+    ["Pâtes thon, tomates concassées et olives", ["express", "sans_fromage"]],
+    ["Risotto crémeux aux champignons", []],
+    ["Risotto butternut et sauge", []],
+    ["Riz basmati, pois chiches épicés et légumes rôtis", ["ig_bas", "sans_fromage"]],
+    ["Riz complet, filet de poulet et haricots verts", ["ig_bas", "sans_fromage"]],
+    ["Bowl riz, saumon fumé, concombre et avocat", ["sans_fromage"]],
+    ["Riz sauté aux légumes et œuf", ["express", "sans_fromage"]],
+    ["Quinoa, légumes grillés, pois chiches et citron", ["ig_bas", "sans_fromage"]],
+    ["Sarrasin chaud, champignons sautés et herbes", ["ig_bas", "sans_fromage"]],
+    ["Boulgour, tomates, concombre et persil", ["ig_bas", "sans_fromage"]],
+    ["Filet de cabillaud vapeur, pommes de terre et citron", ["sans_fromage"]],
+    ["Pavé de saumon au four, brocolis et riz", ["ig_bas", "sans_fromage"]],
+    ["Dos de lieu noir, purée maison et courgettes", ["sans_fromage"]],
+    ["Filet de truite poêlé et haricots verts", ["express", "ig_bas", "sans_fromage"]],
+    ["Aiguillettes de poulet citronnées et semoule", ["express", "sans_fromage"]],
+    ["Blanc de poulet rôti, carottes fondantes et pommes de terre", ["sans_fromage"]],
+    ["Émincé de dinde aux poivrons et riz", ["sans_fromage"]],
+    ["Steak haché grillé, haricots verts et pommes de terre", ["sans_fromage"]],
+    ["Rôti de porc froid ou chaud, salade et pommes de terre", ["sans_fromage"]],
+    ["Saucisses fumées, lentilles et carottes", ["ig_bas", "sans_fromage"]],
+    ["Gratin de dauphinois maison", []],
+    ["Gratin de courgettes", []],
+    ["Gratin de chou-fleur béchamel légère", []],
+    ["Gratin de brocolis", []],
+    ["Gratin d'endives au jambon", []],
+    ["Gratin de pommes de terre et poireaux", []],
+    ["Poêlée de pommes de terre, oignons et persil", ["sans_fromage"]],
+    ["Poêlée ratatouille maison et semoule", ["ig_bas", "sans_fromage"]],
+    ["Poêlée champignons, pommes de terre et ail", ["sans_fromage"]],
+    ["Poêlée haricots verts, tomates cerises et thon", ["express", "ig_bas", "sans_fromage"]],
+    ["Poêlée chou vert, carottes et lardons", ["ig_bas", "sans_fromage"]],
+    ["Croque-monsieur maison et salade verte", ["express"]],
+    ["Tartines pain complet, avocat, œuf dur et graines", ["express", "ig_bas", "sans_fromage"]],
+    ["Tartines chèvre frais, miel et noix avec salade", ["express"]],
+    ["Wraps poulet crudités et sauce yaourt citron", ["express", "sans_fromage"]],
+    ["Salade composée lentilles, betterave et pommes", ["ig_bas", "sans_fromage"]],
+    ["Salade de pommes de terre tièdes, harengs et oignons", ["sans_fromage"]],
+    ["Salade riz, thon, maïs, tomates et œuf dur", ["express", "sans_fromage"]],
+    ["Salade pâtes froides, tomates, concombre et basilic", ["sans_fromage"]],
+    ["Taboulé maison à la menthe et citron", ["sans_fromage"]],
+    ["Chili végétarien aux haricots rouges et riz", ["ig_bas", "sans_fromage"]],
+    ["Dal de lentilles corail au lait de coco et cumin", ["ig_bas", "sans_fromage"]],
+    ["Curry de pois chiches et épinards avec riz", ["ig_bas", "sans_fromage"]],
+    ["Pois chiches rôtis aux épices et légumes vapeur", ["ig_bas", "sans_fromage"]],
+    ["Flan de légumes maison et salade verte", ["ig_bas", "sans_fromage"]],
+    ["Clafoutis salé tomates cerises et herbes", ["sans_fromage"]],
+    ["Brick œuf, pomme de terre et thon avec salade", ["sans_fromage"]],
+    ["Gaspacho ou soupe froide de légumes et tartine", ["express", "sans_fromage"]],
+    ["Velouté de carottes à l'orange et cumin", ["ig_bas", "sans_fromage"]],
+    ["Soupe de potiron et lentilles blondes", ["ig_bas", "sans_fromage"]],
+    ["Velouté de céleri-rave et pommes", ["ig_bas", "sans_fromage"]],
+    ["Bouillon de légumes, tofu ferme et nouilles de riz", ["express", "sans_fromage"]],
+    ["Omelette pommes de terre (tortilla)", ["sans_fromage"]],
+    ["Œufs cocotte aux épinards et crème", []],
+    ["Œufs durs mayonnaise maison et crudités", ["express", "ig_bas", "sans_fromage"]],
+    ["Tarte aux poireaux et saumon fumé", []],
+    ["Tarte tomates moutarde sans fromage", ["sans_fromage"]],
+    ["Linguine aux palourdes ou fruits de mer", []],
+    ["Pâtes pesto maison et haricots verts", ["express"]],
+    ["Pâtes sauce champignons crème d'Isigny", []],
+    ["Tagliatelles au saumon frais et aneth", []],
+    ["Riz pilaf aux légumes et blanc de poulet", ["sans_fromage"]],
+    ["Quinoa aux courgettes, feta et menthe", ["ig_bas"]],
+    ["Sarrasin aux légumes rôtis et sauce soja douce", ["ig_bas", "sans_fromage"]],
+    ["Filet de colin pané maison et purée de pois cassés", ["ig_bas", "sans_fromage"]],
+    ["Maquereaux au vin blanc ou moutarde et pommes de terre", ["sans_fromage"]],
+    ["Pavé de lieu jaune vapeur et fondue de poireaux", ["ig_bas", "sans_fromage"]],
+    ["Poulet basquaise et riz", ["sans_fromage"]],
+    ["Sauté de veau aux olives et pommes de terre", ["sans_fromage"]],
+    ["Hachis parmentier maison (viande et purée)", ["sans_fromage"]],
+    ["Gratin de blettes", []],
+    ["Gratin de potimarron", []],
+    ["Poêlée de légumes d'automne et châtaignes", ["ig_bas", "sans_fromage"]],
+    ["Poêlée de chou-fleur rôti, pois chiches et citron", ["ig_bas", "sans_fromage"]],
+    ["Croque-monsieur au saumon fumé et aneth", ["express"]],
+    ["Salade de haricots blancs, oignon rouge et persil", ["ig_bas", "sans_fromage"]],
+    ["Salade de pois chiches, concombre, tomates et feta", ["ig_bas"]],
+    ["Buddha bowl avocat, œuf mollet, quinoa et crudités", ["ig_bas", "sans_fromage"]],
+    ["Houmous maison, bâtonnets de légumes et pain pita", ["ig_bas", "sans_fromage"]],
+    ["Ratatouille maison et œufs au plat", ["ig_bas", "sans_fromage"]],
+    ["Courgettes farcies à la viande et aux herbes", ["sans_fromage"]],
+    ["Tomates farcies maison et riz", ["sans_fromage"]],
+    ["Poivrons farcis au riz et légumes", ["sans_fromage"]],
+    ["Cabillaud en papillote aux tomates et olives", ["ig_bas", "sans_fromage"]],
+    ["Saumon teriyaki, brocolis et riz complet", ["ig_bas", "sans_fromage"]],
+    ["Blanc de poulet moutarde à l'ancienne et haricots verts", ["express", "ig_bas", "sans_fromage"]],
+    ["Velouté de petits pois à la menthe et œuf poché", ["express", "ig_bas", "sans_fromage"]],
+    ["Soupe de légumes verts et pois chiches", ["ig_bas", "sans_fromage"]],
+    ["Pâtes complètes aux légumes grillés et huile d'olive", ["ig_bas", "sans_fromage"]],
+    ["Riz complet, courgettes et filet de dinde", ["ig_bas", "sans_fromage"]]
+  ];
+
+  const STORAGE_KEY = "sas_19h30_state_v2";
+
+  function todayISO() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function loadState() {
+    const fallback = {
+      date: todayISO(),
+      doneGestures: [],
+      anchorText: DEFAULT_ANCHOR,
+      recharges: 0,
+      meals: RAW_MEALS.map((item, idx) => ({
+        id: "m_" + (idx + 1),
+        name: item[0],
+        tags: item[1]
+      })),
+      pinnedMealId: null,
+      history: [],
+      reminders: {
+        r16: { enabled: true, time: "16:00", text: "Prévention baisse d'énergie : anticiper la fin d'après-midi." },
+        r18: { enabled: true, time: "18:00", text: "Sas de décompression : choisir un geste concret." },
+        r19: { enabled: true, time: "19:00", text: "Ancrage : pouce dans la main, plage calme depuis le salon." },
+        r1930: { enabled: true, time: "19:30", text: "Cap du dîner : impulsion automatique vs matin clair." }
+      },
+      lastTriggeredDay: {}
+    };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return {
+        ...fallback,
+        ...parsed,
+        meals: Array.isArray(parsed.meals) ? parsed.meals : fallback.meals,
+        history: Array.isArray(parsed.history) ? parsed.history : [],
+        reminders: parsed.reminders ? { ...fallback.reminders, ...parsed.reminders } : fallback.reminders,
+        lastTriggeredDay: parsed.lastTriggeredDay || {}
+      };
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  let state = loadState();
+  let currentFilter = "all";
+  let selectedGains = new Set();
+  let deferredInstallPrompt = null;
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  // Enregistrement du Service Worker pour PWA installable (icône + mode standalone sans barre Chrome)
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const banner = document.getElementById("install-banner");
+    if (banner) banner.style.display = "block";
+  });
+
+  document.getElementById("install-app-btn").addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    document.getElementById("install-banner").style.display = "none";
+  });
+
+  function switchTab(tabName) {
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll(".view").forEach(sec => {
+      sec.classList.toggle("active", sec.id === "view-" + tabName);
+    });
+  }
+
+  document.querySelectorAll(".nav-tab").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  function renderTimeline() {
+    const container = document.getElementById("timeline-container");
+    const now = new Date();
+    const minsNow = now.getHours() * 60 + now.getMinutes();
+    const r = state.reminders;
+    const slots = [
+      { time: r.r16.time, label: "Prévention baisse d'énergie : anticiper la fin d'après-midi sans attendre l'épuisement." },
+      { time: r.r18.time, label: "Sas de décompression : choisir un geste concret pour couper avec la charge de la journée." },
+      { time: r.r19.time, label: "Ancrage : tenir le pouce dans la main et rejoindre la plage calme depuis le salon." },
+      { time: r.r1930.time, label: "Cap du dîner : confronter l'impulsion automatique à la clarté du lendemain matin." }
+    ].map(s => {
+      const [hh, mm] = (s.time || "18:00").split(":").map(Number);
+      return { ...s, mins: (hh || 0) * 60 + (mm || 0) };
+    });
+
+    let activeIdx = 0;
+    slots.forEach((s, i) => {
+      if (minsNow >= s.mins) activeIdx = i;
+    });
+
+    container.innerHTML = slots.map((s, idx) => `
+      <div class="timeline-slot ${idx === activeIdx ? "current" : ""}">
+        <div class="slot-time">${s.time}</div>
+        <div>${s.label}</div>
+      </div>
+    `).join("");
+  }
+
+  // Système de notifications et rappels horaires + export ICS calendrier natif
+  async function fireNotification(title, body) {
+    if ("Notification" in window && Notification.permission === "granted") {
+      try {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) {
+          await reg.showNotification(title, {
+            body,
+            icon: "./icon.svg",
+            badge: "./icon.svg",
+            tag: "sas-19h30-reminder",
+            renotify: true
+          });
+          return;
+        }
+      } catch (e) {}
+      new Notification(title, { body, icon: "./icon.svg" });
+    }
+  }
+
+  function checkReminders() {
+    const now = new Date();
+    const dayKey = todayISO();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    const currentHHMM = `${hh}:${mm}`;
+
+    Object.entries(state.reminders).forEach(([key, rem]) => {
+      if (!rem.enabled || rem.time !== currentHHMM) return;
+      const stamp = `${dayKey}_${key}`;
+      if (state.lastTriggeredDay[stamp]) return;
+      state.lastTriggeredDay[stamp] = true;
+      saveState();
+      fireNotification(`Sas 19h30 — ${rem.time}`, rem.text);
+    });
+  }
+
+  setInterval(() => {
+    renderTimeline();
+    checkReminders();
+  }, 20000);
+
+  function downloadICS() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    const dtStartDate = `${y}${m}${d}`;
+
+    const events = Object.entries(state.reminders)
+      .filter(([, r]) => r.enabled)
+      .map(([key, r]) => {
+        const [hh, mm] = r.time.split(":");
+        const endMin = String((Number(mm) + 10) % 60).padStart(2, "0");
+        const endHour = String(Number(hh) + Math.floor((Number(mm) + 10) / 60)).padStart(2, "0");
+        return [
+          "BEGIN:VEVENT",
+          `UID:sas19h30-${key}@local`,
+          `DTSTAMP:${dtStartDate}T080000`,
+          `DTSTART:${dtStartDate}T${hh}${mm}00`,
+          `DTEND:${dtStartDate}T${endHour}${endMin}00`,
+          "RRULE:FREQ=DAILY",
+          `SUMMARY:Sas 19h30 — ${r.text}`,
+          "BEGIN:VALARM",
+          "TRIGGER:PT0M",
+          "ACTION:DISPLAY",
+          `DESCRIPTION:${r.text}`,
+          "END:VALARM",
+          "END:VEVENT"
+        ].join("
+");
+      }).join("
+");
+
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Sas 19h30//FR",
+      events,
+      "END:VCALENDAR"
+    ].join("
+");
+
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "rappels_sas_19h30.ics";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById("open-reminders-btn").addEventListener("click", () => {
+    const perm = ("Notification" in window) ? Notification.permission : "unsupported";
+    const r = state.reminders;
+    openModal("Rappels quotidiens", `
+      <p class="muted" style="margin-top:0;">Active les notifications système de l'application et ajuste tes heures, ou importe les alarmes récurrentes dans l'agenda Android.</p>
+      <div class="row" style="margin-bottom: 12px;">
+        <button type="button" class="btn btn-small btn-primary" id="req-notif-btn">
+          ${perm === "granted" ? "Notifications autorisées" : "Autoriser les notifications"}
+        </button>
+        <button type="button" class="btn btn-small" id="test-notif-btn">Tester maintenant</button>
+        <button type="button" class="btn btn-small" id="export-ics-btn">Alarmes agenda (.ics)</button>
+      </div>
+      <div class="reminder-grid">
+        ${Object.entries(r).map(([key, item]) => `
+          <div class="reminder-item">
+            <label class="row" style="justify-content: space-between; margin-bottom: 6px;">
+              <strong>${key.replace("r", "").replace("1930", "19h30").replace(/^(\d{2})$/, "$1h00")}</strong>
+              <input type="checkbox" data-rem-en="${key}" ${item.enabled ? "checked" : ""}>
+            </label>
+            <input type="time" data-rem-time="${key}" value="${item.time}">
+          </div>
+        `).join("")}
+      </div>
+      <button type="button" class="btn btn-primary" id="save-reminders-btn" style="width:100%; margin-top:8px;">Enregistrer les horaires</button>
+    `);
+
+    document.getElementById("req-notif-btn").addEventListener("click", async () => {
+      if (!("Notification" in window)) return;
+      const res = await Notification.requestPermission();
+      document.getElementById("req-notif-btn").textContent =
+        res === "granted" ? "Notifications autorisées" : "Permission refusée";
+    });
+
+    document.getElementById("test-notif-btn").addEventListener("click", async () => {
+      if ("Notification" in window && Notification.permission !== "granted") {
+        await Notification.requestPermission();
+      }
+      fireNotification("Sas 19h30 — Rappel actif", "Sas de décompression et ancrage prêts.");
+    });
+
+    document.getElementById("export-ics-btn").addEventListener("click", downloadICS);
+
+    document.getElementById("save-reminders-btn").addEventListener("click", () => {
+      Object.keys(state.reminders).forEach(key => {
+        const enEl = document.querySelector(`[data-rem-en="${key}"]`);
+        const tmEl = document.querySelector(`[data-rem-time="${key}"]`);
+        if (enEl) state.reminders[key].enabled = enEl.checked;
+        if (tmEl && tmEl.value) state.reminders[key].time = tmEl.value;
+      });
+      saveState();
+      renderTimeline();
+      closeModal();
+    });
+  });
+
+  const ACTION_CONTENT = {
+    surcharge: {
+      title: "Surcharge nerveuse",
+      html: `<p>Le système nerveux demande une baisse d'intensité, pas une charge digestive.</p>
+             <p><strong>Ancrage :</strong> ${state.anchorText}</p>
+             <p><strong>Geste rapide :</strong> se laver les mains lentement ou s'allonger 5 minutes sans téléphone.</p>`
+    },
+    faux_signal: {
+      title: "Faux signal de faim",
+      html: `<p>La fatigue ou la chute de dopamine imite parfois la faim.</p>
+             <p><strong>Réalité biochimique :</strong> manger par réflexe à ce stade crée surtout un pic glycémique ou une lourdeur sans apaiser la fatigue.</p>
+             <p>Boire un verre d'eau pétillante fraîche avec du citron ou une tisane et observer 10 minutes.</p>`
+    },
+    dopamine: {
+      title: "Shoot de dopamine",
+      html: `<p>La recherche d'un shoot rapide via la nourriture ou l'alcool promet un soulagement immédiat mais laisse une fatigue plus lourde ensuite.</p>
+             <p><strong>Deux idées opposées :</strong> « Je veux relâcher tout de suite » face à « Ce surplus provoque lourdeur, brouillard mental et sommeil haché. »</p>`
+    },
+    batterie_zero: {
+      title: "Batterie zéro",
+      html: `<p>Quand la batterie exécutive est à zéro, aucune décision complexe ne doit être prise.</p>
+             <p>S'envelopper dans un plaid, passer en pyjama ou s'appuyer sur un plat simple déjà repéré.</p>`
+    }
+  };
+
+  function openModal(title, html) {
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-body").innerHTML = html;
+    document.getElementById("modal-backdrop").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("modal-backdrop").classList.remove("open");
+  }
+
+  document.querySelectorAll(".btn[data-action]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cfg = ACTION_CONTENT[btn.dataset.action];
+      if (cfg) openModal(cfg.title, cfg.html);
+    });
+  });
+
+  const backdrop = document.getElementById("modal-backdrop");
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop || e.target.closest("[data-close-modal]")) {
+      closeModal();
+    }
+  });
+
+  function tagLabel(t) {
+    if (t === "express") return "Express";
+    if (t === "ig_bas") return "IG Bas";
+    if (t === "sans_fromage") return "Sans fromage";
+    return t;
+  }
+
+  function renderMeals() {
+    const query = (document.getElementById("meal-search").value || "").trim().toLowerCase();
+    document.getElementById("count-all").textContent = state.meals.length;
+
+    const pinned = state.meals.find(m => m.id === state.pinnedMealId);
+    document.getElementById("pinned-meal-banner").textContent = pinned
+      ? `Repère du soir sélectionné : ${pinned.name}`
+      : "Aucun plat épinglé pour ce soir.";
+
+    const filtered = state.meals.filter(m => {
+      const matchTag = currentFilter === "all" || m.tags.includes(currentFilter);
+      const matchText = !query || m.name.toLowerCase().includes(query);
+      return matchTag && matchText;
+    });
+
+    const listEl = document.getElementById("meals-list");
+    if (!filtered.length) {
+      listEl.innerHTML = `<p class="muted">Aucun plat correspondant.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(m => {
+      const isPinned = m.id === state.pinnedMealId;
+      const tagsHtml = m.tags.map(t => `<span class="tag">${tagLabel(t)}</span>`).join("");
+      return `
+        <div class="list-item ${isPinned ? "done" : ""}">
+          <div>
+            <strong>${m.name}</strong>${tagsHtml}
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-small" data-pin-meal="${m.id}">${isPinned ? "Épinglé" : "Choisir"}</button>
+            <button type="button" class="btn btn-small" data-delete-meal="${m.id}" aria-label="Supprimer ${m.name}">✕</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("meal-filters").addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip[data-filter]");
+    if (!chip) return;
+    currentFilter = chip.dataset.filter;
+    document.querySelectorAll("#meal-filters .chip").forEach(c => c.classList.toggle("active", c === chip));
+    renderMeals();
+  });
+
+  document.getElementById("meal-search").addEventListener("input", renderMeals);
+
+  document.getElementById("meals-list").addEventListener("click", (e) => {
+    const pinBtn = e.target.closest("[data-pin-meal]");
+    if (pinBtn) {
+      const id = pinBtn.dataset.pinMeal;
+      state.pinnedMealId = state.pinnedMealId === id ? null : id;
+      saveState();
+      renderMeals();
+      return;
+    }
+    const delBtn = e.target.closest("[data-delete-meal]");
+    if (delBtn) {
+      const id = delBtn.dataset.deleteMeal;
+      state.meals = state.meals.filter(m => m.id !== id);
+      if (state.pinnedMealId === id) state.pinnedMealId = null;
+      saveState();
+      renderMeals();
+    }
+  });
+
+  document.getElementById("open-add-meal-btn").addEventListener("click", () => {
+    openModal("Ajouter un vrai repas habituel", `
+      <div style="margin-bottom: 10px;">
+        <label class="muted">Nom du plat</label>
+        <input type="text" id="new-meal-name" placeholder="Ex. : Soupe de carottes et gingembre">
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label class="muted">Catégories</label>
+        <div class="row" style="margin-top: 6px;">
+          <label><input type="checkbox" value="express" class="new-meal-tag"> Express</label>
+          <label><input type="checkbox" value="ig_bas" class="new-meal-tag"> IG Bas</label>
+          <label><input type="checkbox" value="sans_fromage" class="new-meal-tag"> Sans fromage</label>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="confirm-add-meal-btn" style="width: 100%;">Ajouter à la liste</button>
+    `);
+
+    document.getElementById("confirm-add-meal-btn").addEventListener("click", () => {
+      const nameVal = document.getElementById("new-meal-name").value.trim();
+      if (!nameVal) return;
+      const tags = Array.from(document.querySelectorAll(".new-meal-tag:checked")).map(cb => cb.value);
+      state.meals.unshift({
+        id: "m_" + Date.now(),
+        name: nameVal,
+        tags
+      });
+      saveState();
+      renderMeals();
+      closeModal();
+    });
+  });
+
+  function renderPillars() {
+    const gList = document.getElementById("gestures-list");
+    gList.innerHTML = DEFAULT_GESTURES.map((g, idx) => {
+      const done = state.doneGestures.includes(idx);
+      return `
+        <div class="list-item ${done ? "done" : ""}">
+          <span>${g}</span>
+          <button type="button" class="btn btn-small" data-gesture="${idx}">${done ? "Fait" : "Faire"}</button>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("anchor-text").textContent = state.anchorText;
+    document.getElementById("anchor-input").value = state.anchorText;
+    document.getElementById("recharge-count").textContent = state.recharges;
+  }
+
+  document.getElementById("gestures-list").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-gesture]");
+    if (!btn) return;
+    const idx = Number(btn.dataset.gesture);
+    if (state.doneGestures.includes(idx)) {
+      state.doneGestures = state.doneGestures.filter(i => i !== idx);
+    } else {
+      state.doneGestures.push(idx);
+    }
+    saveState();
+    renderPillars();
+  });
+
+  document.getElementById("add-recharge-btn").addEventListener("click", () => {
+    state.recharges += 1;
+    saveState();
+    renderPillars();
+  });
+
+  document.getElementById("save-anchor-btn").addEventListener("click", () => {
+    const val = document.getElementById("anchor-input").value.trim();
+    if (!val) return;
+    state.anchorText = val;
+    saveState();
+    renderPillars();
+  });
+
+  function renderHistory() {
+    const el = document.getElementById("history-list");
+    if (!state.history.length) {
+      el.innerHTML = `<p class="muted">Aucune entrée enregistrée pour le moment.</p>`;
+      return;
+    }
+    el.innerHTML = state.history.map((entry, idx) => `
+      <div class="history-entry">
+        <div class="row" style="justify-content: space-between;">
+          <strong>${entry.date}</strong>
+          <button type="button" class="btn btn-small" data-del-history="${idx}">Supprimer</button>
+        </div>
+        <div style="margin-top: 6px;">${(entry.gains || []).map(g => `<span class="tag">${g}</span>`).join("") || '<span class="muted">Aucun gain coché</span>'}</div>
+        ${entry.note ? `<p style="margin: 6px 0 0 0;">${entry.note}</p>` : ""}
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("gains-selector").addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip[data-gain]");
+    if (!chip) return;
+    const gain = chip.dataset.gain;
+    if (selectedGains.has(gain)) {
+      selectedGains.delete(gain);
+      chip.classList.remove("active");
+    } else {
+      selectedGains.add(gain);
+      chip.classList.add("active");
+    }
+  });
+
+  document.getElementById("save-tracking-btn").addEventListener("click", () => {
+    const dateVal = document.getElementById("track-date").value || todayISO();
+    const noteVal = document.getElementById("track-note").value.trim();
+    state.history.unshift({
+      date: dateVal,
+      gains: Array.from(selectedGains),
+      note: noteVal
+    });
+    selectedGains.clear();
+    document.querySelectorAll("#gains-selector .chip").forEach(c => c.classList.remove("active"));
+    document.getElementById("track-note").value = "";
+    saveState();
+    renderHistory();
+  });
+
+  document.getElementById("history-list").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-del-history]");
+    if (!btn) return;
+    const idx = Number(btn.dataset.delHistory);
+    state.history.splice(idx, 1);
+    saveState();
+    renderHistory();
+  });
+
+  document.getElementById("track-date").value = state.date || todayISO();
+  renderTimeline();
+  renderMeals();
+  renderPillars();
+  renderHistory();
+})();
+</script>
+</body>
+</html>
