@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sas 19h30</title>
+    <!-- Chargement de Tailwind CSS pour une interface lumineuse, fluide et contrastée -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Police Inter pour une lecture apaisée et nette -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ice: '#EBF2F8',
+                        ink: '#0F172A',
+                        cobalt: '#1D4ED8',
+                        ocean: '#0284C7',
+                        emeraldOk: '#16A34A',
+                    },
+                    boxShadow: {
+                        'soft': '0 12px 32px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(29, 78, 216, 0.06)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Thème clair lumineux en camaïeu de bleus */
+        body {
+            background-color: #EBF2F8;
+            color: #0F172A;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tab-content {
+            display: none;
+            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+        @keyframes breatheHalo {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.25); }
+            50% { transform: scale(1.015); box-shadow: 0 0 0 12px rgba(29, 78, 216, 0); }
+        }
+        .animate-breathe {
+            animation: breatheHalo 5s ease-in-out infinite;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EBF2F8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93C5FD;
+            border-radius: 9999px;
+        }
+    </style>
+    <meta name="theme-color" content="#1D4ED8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Sas 19h30">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+    <link rel="apple-touch-icon" href="./icon-512.png">
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-16">
+
+    <!-- =================================================================== -->
+    <!-- EN-TÊTE FIXE EN HAUT + BARRE DE NAVIGATION À 3 ONGLETS              -->
+    <!-- =================================================================== -->
+    <header class="bg-white/95 backdrop-blur-md border-b-2 border-sky-200/90 sticky top-0 z-30 shadow-2xs">
+        <div class="max-w-3xl mx-auto px-4 pt-3 pb-2.5 space-y-2.5">
+            <!-- Ligne supérieure : Identité épurée -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white shadow-md shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+                            <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+                            <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-extrabold text-slate-900 tracking-tight leading-none">Sas 19h30</h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barre de navigation fixe à 3 onglets intégrée en haut -->
+            <nav aria-label="Navigation principale" class="grid grid-cols-3 gap-1.5 bg-ice p-1 rounded-full border border-sky-200">
+                <button type="button" data-switch-tab="today" id="nav-today" class="nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full bg-cobalt text-white font-extrabold text-xs shadow-2xs transition-all cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span class="pointer-events-none">Aujourd'hui</span>
+                </button>
+                <button type="button" data-switch-tab="pillars" id="nav-pillars" class="nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full text-slate-700 hover:bg-white/80 font-extrabold text-xs transition-all cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                    <span class="pointer-events-none">Mes Piliers</span>
+                </button>
+                <button type="button" data-switch-tab="tracking" id="nav-tracking" class="nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full text-slate-700 hover:bg-white/80 font-extrabold text-xs transition-all cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                    <span class="pointer-events-none">Suivi</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- CONTENU PRINCIPAL                                                   -->
+    <!-- =================================================================== -->
+    <main class="max-w-3xl w-full mx-auto px-4 pt-6 flex-1">
+
+        <!-- =============================================================== -->
+        <!-- ONGLET 1 : AUJOURD'HUI (BANDEAU HORAIRE + 4 AIGUILLAGES)        -->
+        <!-- =============================================================== -->
+        <section id="tab-today" class="tab-content active space-y-6">
+
+            <!-- Carte d'épinglage du dîner validé pour ce soir -->
+            <div id="pinned-dinner-card" class="hidden bg-gradient-to-r from-emerald-50 to-sky-50 rounded-3xl p-4 sm:p-5 border-2 border-emerald-300 shadow-card flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-emeraldOk text-white flex items-center justify-center shrink-0 shadow-2xs">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-extrabold text-emerald-800 uppercase tracking-wider">Dîner verrouillé pour ce soir</p>
+                        <p id="pinned-dinner-title" class="text-sm sm:text-base text-slate-900 font-extrabold mt-0.5 truncate"></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="btn-change-pinned" class="text-xs font-extrabold text-blue-900 bg-white hover:bg-sky-50 px-3.5 py-2 rounded-full border border-sky-300 transition-colors cursor-pointer">
+                        Changer
+                    </button>
+                    <button type="button" id="btn-clear-pinned" title="Retirer l'épingle" class="w-8 h-8 rounded-full bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 flex items-center justify-center text-xs font-extrabold transition-colors cursor-pointer">
+                        <span class="pointer-events-none">✕</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bandeau horaire dynamique très arrondi avec illustrations SVG -->
+            <div id="sas-banner" class="bg-white rounded-3xl border-2 border-sky-200 shadow-soft overflow-hidden">
+                <!-- Navigation pilules des 4 SAS -->
+                <div class="p-2.5 bg-sky-50/90 border-b border-sky-200/80 grid grid-cols-4 gap-1.5">
+                    <button type="button" data-sas-step="1600" id="step-1600" class="py-2.5 px-2 rounded-full text-xs font-extrabold transition-all cursor-pointer">16h00</button>
+                    <button type="button" data-sas-step="1800" id="step-1800" class="py-2.5 px-2 rounded-full text-xs font-extrabold transition-all cursor-pointer">18h00</button>
+                    <button type="button" data-sas-step="1900" id="step-1900" class="py-2.5 px-2 rounded-full text-xs font-extrabold transition-all cursor-pointer">19h00</button>
+                    <button type="button" data-sas-step="1930" id="step-1930" class="py-2.5 px-2 rounded-full text-xs font-extrabold transition-all cursor-pointer">19h30</button>
+                </div>
+
+                <!-- Contenu dynamique + Illustration SVG organique -->
+                <div id="sas-content" class="p-5 sm:p-7">
+                    <!-- Injecté dynamiquement par JS -->
+                </div>
+            </div>
+
+            <!-- 4 Grands Boutons d'État d'Esprit avec Illustrations SVG sur mesure -->
+            <div class="space-y-3.5">
+                <div class="flex items-center justify-between px-2">
+                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Aiguillage immédiat</h2>
+                    <span class="text-xs font-extrabold text-blue-800 bg-white px-3.5 py-1 rounded-full border border-sky-200 shadow-2xs">1 tap = 1 protocole</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Bouton 1 : Surcharge nerveuse -->
+                    <button type="button" data-action-modal="surcharge" class="group text-left bg-white hover:bg-sky-50/90 active:scale-[0.98] rounded-3xl p-5 border-2 border-sky-200 hover:border-blue-600 shadow-card transition-all flex items-center gap-4 cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-sky-100 border border-sky-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform pointer-events-none">
+                            <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+                                <circle cx="32" cy="32" r="26" fill="#DBEAFE"/>
+                                <path d="M14 28C19 22 25 22 30 28C35 34 41 34 46 28C48 26 50 25 52 25" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M12 37C17 31 23 31 28 37C33 43 39 43 44 37C47 34 50 33 52 34" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="44" cy="18" r="4" fill="#38BDF8"/>
+                            </svg>
+                        </div>
+                        <div class="pointer-events-none">
+                            <h3 class="font-extrabold text-slate-900 text-base">Surcharge nerveuse</h3>
+                            <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">Tes 12 gestes simples de décompression + minuteurs + ancrage.</p>
+                        </div>
+                    </button>
+
+                    <!-- Bouton 2 : Faux signal de faim -->
+                    <button type="button" data-action-modal="faim" class="group text-left bg-white hover:bg-sky-50/90 active:scale-[0.98] rounded-3xl p-5 border-2 border-sky-200 hover:border-blue-600 shadow-card transition-all flex items-center gap-4 cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-blue-100 border border-blue-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform pointer-events-none">
+                            <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+                                <circle cx="32" cy="32" r="26" fill="#E0F2FE"/>
+                                <path d="M12 42C20 42 23 18 32 18C41 18 43 42 52 42" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="14" y1="46" x2="50" y2="46" stroke="#0284C7" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
+                                <circle cx="32" cy="18" r="4" fill="#16A34A"/>
+                            </svg>
+                        </div>
+                        <div class="pointer-events-none">
+                            <h3 class="font-extrabold text-slate-900 text-base">Faux signal de faim</h3>
+                            <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">Déconstruction biochimique + minuteur 15 min de satiété.</p>
+                        </div>
+                    </button>
+
+                    <!-- Bouton 3 : Shoot de dopamine -->
+                    <button type="button" data-action-modal="dopamine" class="group text-left bg-white hover:bg-sky-50/90 active:scale-[0.98] rounded-3xl p-5 border-2 border-sky-200 hover:border-blue-600 shadow-card transition-all flex items-center gap-4 cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-cyan-100 border border-cyan-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform pointer-events-none">
+                            <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+                                <circle cx="32" cy="32" r="26" fill="#CFFAFE"/>
+                                <path d="M22 18H42L39 46C38.8 47.7 37.4 49 35.7 49H28.3C26.6 49 25.2 47.7 25 46L22 18Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="3" stroke-linejoin="round"/>
+                                <path d="M23.5 29H40.5" stroke="#38BDF8" stroke-width="3"/>
+                                <circle cx="30" cy="37" r="2" fill="#1D4ED8"/>
+                                <circle cx="35" cy="41" r="1.8" fill="#1D4ED8"/>
+                                <circle cx="44" cy="17" r="4.5" fill="#16A34A"/>
+                            </svg>
+                        </div>
+                        <div class="pointer-events-none">
+                            <h3 class="font-extrabold text-slate-900 text-base">Shoot de dopamine</h3>
+                            <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">Contradiction alcool/sucre + boisson sensorielle intense.</p>
+                        </div>
+                    </button>
+
+                    <!-- Bouton 4 : Batterie zéro -->
+                    <button type="button" data-action-modal="batterie" class="group text-left bg-white hover:bg-sky-50/90 active:scale-[0.98] rounded-3xl p-5 border-2 border-sky-200 hover:border-blue-600 shadow-card transition-all flex items-center gap-4 cursor-pointer">
+                        <div class="w-16 h-16 rounded-2xl bg-indigo-100 border border-indigo-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform pointer-events-none">
+                            <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+                                <circle cx="32" cy="32" r="26" fill="#E0E7FF"/>
+                                <path d="M16 32H48C48 41.9 40.8 49 32 49C23.2 49 16 41.9 16 32Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"/>
+                                <path d="M23 26C23 23 26 21 26 18" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M32 25C32 22 35 20 35 17" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M41 26C41 23 44 21 44 18" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="pointer-events-none">
+                            <h3 class="font-extrabold text-slate-900 text-base">Batterie zéro</h3>
+                            <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">Pioche directement dans tes vrais repas habituels.</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ONGLET 2 : MES PILIERS (4 PILIERS DE REPROGRAMMATION)           -->
+        <!-- =============================================================== -->
+        <section id="tab-pillars" class="tab-content space-y-6">
+
+            <!-- PILIER 1 : Ancrage du psy -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-card space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-100 border border-blue-200 text-cobalt flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Pilier 1</span>
+                            <h2 class="font-extrabold text-slate-900 text-base">Ancrage de détente (Psy)</h2>
+                            <p class="text-xs text-slate-600 font-medium">À activer dès le point de bascule avant d'entrer en cuisine.</p>
+                        </div>
+                    </div>
+                    <span id="anchor-recharge-badge" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-emerald-50 text-emerald-900 border border-emerald-300 px-3.5 py-1.5 rounded-full">
+                        1 / 3 recharges cette semaine
+                    </span>
+                </div>
+
+                <div class="space-y-3.5">
+                    <div>
+                        <label for="anchor-gesture-input" class="block text-xs font-extrabold text-slate-800 mb-1.5">Mon geste physique déclencheur</label>
+                        <input id="anchor-gesture-input" type="text" class="w-full text-sm font-semibold bg-ice border-2 border-sky-200 rounded-2xl px-4 py-3 text-slate-900 focus:outline-none focus:border-cobalt" placeholder="Décris le geste installé avec ton psy...">
+                    </div>
+                    <div>
+                        <label for="anchor-scene-input" class="block text-xs font-extrabold text-slate-800 mb-1.5">Ma scène mentale de calme & sécurité</label>
+                        <textarea id="anchor-scene-input" rows="2" class="w-full text-sm font-medium bg-ice border-2 border-sky-200 rounded-2xl px-4 py-3 text-slate-900 focus:outline-none focus:border-cobalt" placeholder="Sensations physiques de relâchement profond..."></textarea>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                    <button type="button" id="btn-save-anchor" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-emeraldOk hover:bg-green-700 text-white px-5 py-3 rounded-full shadow-2xs transition-colors cursor-pointer">
+                        <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span class="pointer-events-none">Enregistrer</span>
+                    </button>
+                    <button type="button" id="btn-recharge-anchor" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-cobalt hover:bg-blue-800 text-white px-5 py-3 rounded-full shadow-2xs transition-colors cursor-pointer">
+                        <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <span class="pointer-events-none">Recharger au calme (+1)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PILIER 2 : 2 Idées Opposées / Reconsolidation -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-card space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 border border-sky-200 text-cobalt flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Pilier 2</span>
+                            <h2 class="font-extrabold text-slate-900 text-base">2 Idées Opposées (Reconsolidation)</h2>
+                            <p class="text-xs text-slate-600 font-medium">Percuter l'illusion réflexe avec la vérité physiologique.</p>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-open-loop" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-cobalt hover:bg-blue-800 text-white px-4 py-2.5 rounded-full shadow-2xs transition-colors cursor-pointer">
+                        <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                        <span class="pointer-events-none">Lancer Mode Boucle</span>
+                    </button>
+                </div>
+
+                <div id="contradictions-list" class="space-y-3">
+                    <!-- Injecté par JS -->
+                </div>
+
+                <div class="bg-ice p-4 rounded-2xl border-2 border-sky-200/80 space-y-2.5">
+                    <p class="text-xs font-extrabold text-slate-800">Ajouter une paire de contradiction</p>
+                    <input id="new-illusion-input" type="text" placeholder="Pensée réflexe (ex: J'ai besoin de manger pour décompresser)" class="w-full text-xs font-medium bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-cobalt">
+                    <input id="new-reality-input" type="text" placeholder="Vérité opposée (ex: Manger en surplus alourdit mon système nerveux)" class="w-full text-xs font-medium bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-cobalt">
+                    <button type="button" id="btn-add-contradiction" class="w-full text-xs font-extrabold bg-cobalt hover:bg-blue-800 text-white py-3 rounded-full transition-colors cursor-pointer">
+                        Ajouter cette contradiction
+                    </button>
+                </div>
+            </div>
+
+            <!-- PILIER 3 : Voir le mauvais côté / Déconstruction biochimique -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-card space-y-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-100 border border-cyan-200 text-cyan-800 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Pilier 3</span>
+                        <h2 class="font-extrabold text-slate-900 text-base">Voir le mauvais côté (Déconstruction)</h2>
+                        <p class="text-xs text-slate-600 font-medium">Réalité biochimique brute derrière l'emballage émotionnel.</p>
+                    </div>
+                </div>
+
+                <div id="deconstruction-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Injecté par JS -->
+                </div>
+
+                <div class="bg-ice p-4 rounded-2xl border-2 border-sky-200/80 space-y-2.5">
+                    <p class="text-xs font-extrabold text-slate-800">Nouvelle fiche biochimique</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input id="new-food-name" type="text" placeholder="Aliment / Réflexe (ex: Grignoter debout)" class="text-xs font-medium bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-cobalt">
+                        <input id="new-food-impact" type="text" placeholder="Coût brut (IG, fatigue, sommeil haché...)" class="text-xs font-medium bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-cobalt">
+                    </div>
+                    <button type="button" id="btn-add-deconstruction" class="w-full text-xs font-extrabold bg-ocean hover:bg-blue-800 text-white py-3 rounded-full transition-colors cursor-pointer">
+                        Enregistrer la fiche
+                    </button>
+                </div>
+            </div>
+
+            <!-- PILIER 4 : Sas de décompression nerveuse & Essentiels de placard -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-card space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-800 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Pilier 4</span>
+                            <h2 class="font-extrabold text-slate-900 text-base">Sas de Décompression & Essentiels Placard</h2>
+                            <p class="text-xs text-slate-600 font-medium">Tes 12 gestes simples avant le dîner + 8 incontournables anti-craquage.</p>
+                        </div>
+                    </div>
+                    <span id="essentials-count" class="text-xs font-extrabold text-emerald-900 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-300">
+                        8/8 en stock
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+                        <p class="font-extrabold text-blue-900">Eau & chaleur</p>
+                        <p class="text-slate-600 mt-1">Bain, douche chaude, se laver les mains lentement à l'eau chaude.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+                        <p class="font-extrabold text-blue-900">Pause & confort</p>
+                        <p class="text-slate-600 mt-1">Mettre son pyjama, s'enrouler dans un plaid, s'allonger 5 min sans tel.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+                        <p class="font-extrabold text-blue-900">Air & calme</p>
+                        <p class="text-slate-600 mt-1">Sortir 3 min, regarder dehors 2 min, boire une infusion/citron pétillant, lire, respirer.</p>
+                    </div>
+                </div>
+
+                <!-- Mini check-list des 8 incontournables -->
+                <div class="space-y-2">
+                    <p class="text-xs font-extrabold text-slate-800">Filet de sécurité placard (à garder toujours en stock) :</p>
+                    <div id="essentials-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <!-- Injecté par JS -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ONGLET 3 : SUIVI (VALIDATION DU JOUR & HISTORIQUE DATÉ)         -->
+        <!-- =============================================================== -->
+        <section id="tab-tracking" class="tab-content space-y-6">
+
+            <!-- Carte de validation du jour -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-card space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-800 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Renforcement neuronal · Zéro balance</span>
+                            <h2 class="font-extrabold text-slate-900 text-base">Valider une journée</h2>
+                            <p class="text-xs text-slate-600 font-medium">Ancre le lien direct entre ta régulation du soir et ton énergie.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                        <label for="tracking-date-input" class="text-xs font-extrabold text-slate-700 shrink-0">Date :</label>
+                        <input id="tracking-date-input" type="date" class="min-w-[185px] w-full sm:w-auto text-xs font-extrabold bg-ice border-2 border-sky-200 rounded-full px-4 py-2 text-slate-900 focus:outline-none focus:border-cobalt">
+                    </div>
+                </div>
+
+                <!-- 3 Interrupteurs de gain neurologique -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button type="button" data-tracking-toggle="dinnerCap" id="btn-track-dinnerCap" class="p-4 rounded-2xl border-2 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer">
+                        <div class="pointer-events-none">
+                            <p class="text-xs font-extrabold">Cap dîner tenu</p>
+                            <p class="text-[11px] opacity-80 mt-0.5">Assiette posée, zéro surplus</p>
+                        </div>
+                        <span id="icon-track-dinnerCap" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 pointer-events-none"></span>
+                    </button>
+
+                    <button type="button" data-tracking-toggle="calmEvening" id="btn-track-calmEvening" class="p-4 rounded-2xl border-2 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer">
+                        <div class="pointer-events-none">
+                            <p class="text-xs font-extrabold">Calme nerveux au coucher</p>
+                            <p class="text-[11px] opacity-80 mt-0.5">Système nerveux apaisé</p>
+                        </div>
+                        <span id="icon-track-calmEvening" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 pointer-events-none"></span>
+                    </button>
+
+                    <button type="button" data-tracking-toggle="clearMorning" id="btn-track-clearMorning" class="p-4 rounded-2xl border-2 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer">
+                        <div class="pointer-events-none">
+                            <p class="text-xs font-extrabold">Clarté mentale au réveil</p>
+                            <p class="text-[11px] opacity-80 mt-0.5">Batterie exécutive rechargée</p>
+                        </div>
+                        <span id="icon-track-clearMorning" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 pointer-events-none"></span>
+                    </button>
+                </div>
+
+                <!-- Note courte optionnelle -->
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input id="tracking-note-input" type="text" placeholder="Note rapide optionnelle (ex: Bain à 18h + ancrage plage)..." class="flex-1 text-xs font-medium bg-ice border-2 border-sky-200 rounded-full px-4 py-3 text-slate-900 focus:outline-none focus:border-cobalt">
+                    <button type="button" id="btn-save-tracking-day" class="bg-emeraldOk hover:bg-green-700 active:scale-[0.98] text-white text-xs sm:text-sm font-extrabold px-6 py-3 rounded-full shadow-md transition-all shrink-0 cursor-pointer">
+                        ✓ Enregistrer dans l'historique
+                    </button>
+                </div>
+            </div>
+
+            <!-- Historique chronologique des jours validés -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-card space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-extrabold text-slate-900 text-base">Historique des jours validés</h3>
+                        <p class="text-xs text-slate-600 font-medium">Tes preuves concrètes de régulation nerveuse et alimentaire.</p>
+                    </div>
+                    <span id="history-total-badge" class="text-xs font-extrabold bg-blue-100 text-blue-900 border border-blue-300 px-3.5 py-1.5 rounded-full">
+                        0 jour validé
+                    </span>
+                </div>
+
+                <div id="tracking-history-list" class="space-y-3">
+                    <!-- Injecté par JS -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- MODALE INTERACTIVE PLEIN ÉCRAN (CHOIX DÎNER, MINUTEURS, BOUCLE)     -->
+    <!-- =================================================================== -->
+    <div id="action-modal" data-modal-backdrop="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
+        <div id="modal-card" class="bg-white w-full max-w-lg rounded-3xl border-2 border-sky-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="px-5 py-4 bg-sky-50/95 border-b border-sky-200 flex items-center justify-between gap-3 shrink-0">
+                <h3 id="modal-title" class="font-extrabold text-slate-900 text-base sm:text-lg truncate">Protocole</h3>
+                <button type="button" id="btn-close-modal" data-close-modal="true" aria-label="Fermer la fenêtre" class="w-9 h-9 rounded-full bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 border border-sky-200 flex items-center justify-center font-extrabold text-sm transition-colors shrink-0 cursor-pointer">
+                    <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+                <!-- Contenu injecté dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOAST DE CONFIRMATION DISCRET                                       -->
+    <!-- =================================================================== -->
+    <div id="toast" class="fixed top-28 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 bg-slate-900 text-white text-xs font-extrabold px-5 py-3 rounded-full shadow-lg border border-sky-400/40 whitespace-nowrap">
+        Enregistré
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BLOC JSON SÉCURISÉ : TOUTES LES DONNÉES INITIALES (ZÉRO APOSTROPHE)  -->
+    <!-- =================================================================== -->
+    <script id="app-seed-data" type="application/json">
+    {
+      "anchor": {
+        "gesture": "Je tiens mon pouce dans ma main",
+        "scene": "Je visualise une plage depuis mon salon, puis j'y vais : le sable est chaud, la mer douce, j'ai le temps, c'est calme, je suis seule.",
+        "rechargesThisWeek": 1
+      },
+      "gestures": [
+        { "id": 1, "title": "Prendre un bain", "detail": "Chaleur enveloppante pour relâcher la pression de la journée.", "minutes": 25 },
+        { "id": 2, "title": "Prendre une douche chaude", "detail": "Quelques minutes sous l'eau chaude pour couper le rythme de la journée.", "minutes": 8 },
+        { "id": 3, "title": "Se laver les mains lentement à l'eau chaude", "detail": "2 minutes en se concentrant uniquement sur la chaleur de l'eau.", "minutes": 2 },
+        { "id": 4, "title": "Boire une infusion", "detail": "S'asseoir au calme avec une tasse chaude sans écran.", "minutes": 5 },
+        { "id": 5, "title": "Boire un jus de citron avec de l'eau pétillante froide", "detail": "Fraîcheur vive et acidité sans sucre ni alcool.", "minutes": 3 },
+        { "id": 6, "title": "S'allonger 5 min sans téléphone", "detail": "À plat sur le lit ou le canapé, yeux fermés, sans téléphone.", "minutes": 5 },
+        { "id": 7, "title": "Mettre mon pyjama", "detail": "Enlever les vêtements de la journée pour passer en mode soirée.", "minutes": 3 },
+        { "id": 8, "title": "Sortir prendre l'air 3 min", "detail": "Sur le pas de la porte, le balcon ou le jardin pour respirer l'air frais.", "minutes": 3 },
+        { "id": 9, "title": "S'enrouler dans un plaid", "detail": "Se poser bien au chaud dans un plaid doux.", "minutes": 5 },
+        { "id": 10, "title": "Regarder dehors 2 min par la fenêtre", "detail": "Observer l'extérieur calmement pendant 2 minutes.", "minutes": 2 },
+        { "id": 11, "title": "Lire quelques pages", "detail": "2 ou 3 pages d'un livre ou d'une BD pour changer d'univers.", "minutes": 5 },
+        { "id": 12, "title": "Fermer les yeux et respirer lentement", "detail": "Inspirer calmement et expirer lentement pendant quelques minutes.", "minutes": 3 }
+      ],
+      "contradictions": [
+        {
+          "id": 1,
+          "illusion": "J'ai besoin de manger davantage ou de boire un verre pour relâcher la pression de la journée.",
+          "reality": "Manger en surplus alourdit mon système nerveux, brouille mon cerveau et casse mon sommeil profond."
+        },
+        {
+          "id": 2,
+          "illusion": "Si je me ressers à 20h, je vais prolonger ce moment de réconfort.",
+          "reality": "Le pic de dopamine dure 30 secondes ; la lourdeur digestive et la fatigue nerveuse durent 12 heures."
+        },
+        {
+          "id": 3,
+          "illusion": "Je suis trop fatiguée pour dresser une assiette, autant piocher debout.",
+          "reality": "Grignoter debout maintient mon cerveau en alerte. Une assiette posée me calme réellement."
+        }
+      ],
+      "deconstructions": [
+        {
+          "id": 1,
+          "food": "Surplus du soir (se resservir à 20h)",
+          "impact": "Surcharge métabolique inutile : brouillard mental immédiat et fragmentation du sommeil profond."
+        },
+        {
+          "id": 2,
+          "food": "Verre d'alcool à 19h30",
+          "impact": "Détente apparente de 20 minutes suivie d'une chute de récupération nerveuse et d'une fatigue demain."
+        },
+        {
+          "id": 3,
+          "food": "Féculents rapides & sucre blanc",
+          "impact": "Pic glycémique brutal suivi d'une baisse d'énergie et d'une relance artificielle des envies."
+        },
+        {
+          "id": 4,
+          "food": "Grignotage debout pendant le repas des enfants",
+          "impact": "Prise alimentaire sans signal de satiété clair qui entretient l'envie de continuer ensuite."
+        }
+      ],
+      "essentials": [
+        { "id": 1, "name": "Eaux pétillantes citron / gingembre", "checked": true },
+        { "id": 2, "name": "Citrons frais", "checked": true },
+        { "id": 3, "name": "Cornichons croquants", "checked": true },
+        { "id": 4, "name": "Skyr / Yaourt grec", "checked": true },
+        { "id": 5, "name": "Œufs", "checked": true },
+        { "id": 6, "name": "Sardines / Thon en boîte", "checked": true },
+        { "id": 7, "name": "Crudités croquantes", "checked": true },
+        { "id": 8, "name": "Oléagineux", "checked": true }
+      ],
+      "meals": [
+        { "id": 1, "title": "Lasagnes canard épinards", "express": false, "lowGI": false, "noCheese": false, "tip": "Accompagne d'une salade croquante vinaigrée en entrée pour lisser la glycémie." },
+        { "id": 2, "title": "Omelette épinard salade", "express": true, "lowGI": true, "noCheese": true, "tip": "Protéines + fibres vertes : impact glycémique quasi nul et satiété immédiate." },
+        { "id": 3, "title": "Spaetzle épinards poulet", "express": false, "lowGI": false, "noCheese": true, "tip": "Fais dorer les spaetzle à la poêle avec le poulet pour conserver de la mâche." },
+        { "id": 4, "title": "Bolognaise vraie", "express": false, "lowGI": false, "noCheese": true, "tip": "Cuisson des pâtes strictement al dente + belle dose de sauce viande." },
+        { "id": 5, "title": "Pâtes sauce ricotta poivrons", "express": true, "lowGI": false, "noCheese": false, "tip": "La ricotta apporte des protéines et lipides qui ralentissent l'absorption des pâtes." },
+        { "id": 6, "title": "Lasagnes épinards saumon", "express": false, "lowGI": false, "noCheese": false, "tip": "Commence par quelques feuilles de salade croquante avant ta part de lasagnes." },
+        { "id": 7, "title": "Patate douce rôtie mozzarella poitrine", "express": false, "lowGI": false, "noCheese": false, "tip": "La patate douce rôtie entière garde ses fibres et offre un index glycémique modéré." },
+        { "id": 8, "title": "Blanquette de veau carottes riz", "express": false, "lowGI": false, "noCheese": true, "tip": "Mange d'abord les carottes fondantes et le veau avant d'attaquer la portion de riz." },
+        { "id": 9, "title": "Nouilles caramel légumes wok", "express": true, "lowGI": false, "noCheese": true, "tip": "Mets une double dose de légumes wok croquants pour saturer la mastication." },
+        { "id": 10, "title": "Galettes complètes", "express": true, "lowGI": true, "noCheese": false, "tip": "Le sarrasin est naturellement à index glycémique bas et riche en protéines." },
+        { "id": 11, "title": "Rognons riz", "express": false, "lowGI": false, "noCheese": true, "tip": "Protéines très rassasiantes : mesure la portion de riz dans un petit bol." },
+        { "id": 12, "title": "Brandade de morue salade", "express": false, "lowGI": false, "noCheese": true, "tip": "Démarre par la salade verte bien vinaigrée pour freiner l'amidon de la pomme de terre." },
+        { "id": 13, "title": "Gratin brocolis chair à saucisse", "express": false, "lowGI": true, "noCheese": false, "tip": "Plat très rassasiant à charge glycémique basse : calme immédiatement l'appétit nerveux." },
+        { "id": 14, "title": "Bœuf bourguignon carottes", "express": false, "lowGI": false, "noCheese": true, "tip": "Riche en protéines lentes : satiété durable garantie." },
+        { "id": 15, "title": "Hachis parmentier maison", "express": false, "lowGI": false, "noCheese": false, "tip": "Accompagne d'une salade croquante ou de cornichons pour l'acidité." },
+        { "id": 16, "title": "Steak tartare frites", "express": true, "lowGI": false, "noCheese": true, "tip": "Les protéines crues du tartare ralentissent la digestion ; limite la dose de frites." },
+        { "id": 17, "title": "Pâtes au chorizo", "express": true, "lowGI": false, "noCheese": false, "tip": "Saveur intense et épicée qui nourrit la dopamine ; cuis les pâtes al dente." },
+        { "id": 18, "title": "Lasagnes d'aubergine", "express": false, "lowGI": false, "noCheese": false, "tip": "Les fibres de l'aubergine fondante tamponnent efficacement la charge glycémique." },
+        { "id": 19, "title": "Pâtes poivrons oignons sardines", "express": true, "lowGI": false, "noCheese": true, "tip": "Les oméga-3 des sardines et les poivrons abaissent l'impact des pâtes al dente." },
+        { "id": 20, "title": "Gratin chou fleur pommes de terre chair à saucisse", "express": false, "lowGI": false, "noCheese": false, "tip": "Privilégie une majorité de fleurettes de chou-fleur dans ton assiette." },
+        { "id": 21, "title": "Poké bowl", "express": true, "lowGI": false, "noCheese": true, "tip": "Attaque par l'avocat, les crudités croquantes et le poisson avant le riz vinaigré." },
+        { "id": 22, "title": "Couscous", "express": false, "lowGI": false, "noCheese": true, "tip": "Charge l'assiette en légumes, pois chiches et viandes avant de servir la semoule." },
+        { "id": 23, "title": "Porc au caramel", "express": false, "lowGI": false, "noCheese": true, "tip": "Accompagne d'une belle portion de légumes croquants pour la mâche." },
+        { "id": 24, "title": "Pâtes épinards", "express": true, "lowGI": false, "noCheese": false, "tip": "Les fibres des épinards lissent l'absorption des pâtes al dente." },
+        { "id": 25, "title": "Salade avocat saumon", "express": true, "lowGI": true, "noCheese": true, "tip": "Assiette 100 % IG bas, riche en oméga-3 et croquant : idéale pour le cerveau." },
+        { "id": 26, "title": "Croque monsieur salade", "express": true, "lowGI": false, "noCheese": false, "tip": "Mange la salade croquante vinaigrée en premier pour freiner le pic du pain." },
+        { "id": 27, "title": "Haché de saumon crudités", "express": true, "lowGI": true, "noCheese": true, "tip": "Protéines pures et mastication croquante : aucune chute d'énergie après dîner." },
+        { "id": 28, "title": "Poisson sauce curry coco mangue crevettes riz", "express": false, "lowGI": false, "noCheese": true, "tip": "Les épices curry et le coco saturent le goût et coupent l'envie de dessert sucré." },
+        { "id": 29, "title": "Hot dog", "express": true, "lowGI": false, "noCheese": false, "tip": "Ajoute des oignons frits croquants ou cornichons pour la texture et l'acidité." },
+        { "id": 30, "title": "Deli pocket", "express": true, "lowGI": false, "noCheese": false, "tip": "Accompagne d'une poignée de crudités croquantes pour apporter des fibres." },
+        { "id": 31, "title": "Ravioli tomate mozza", "express": true, "lowGI": false, "noCheese": false, "tip": "Sers une portion délimitée avec une petite salade verte croquante." },
+        { "id": 32, "title": "Spaghetti légumes sardines", "express": true, "lowGI": false, "noCheese": true, "tip": "Mélange généreusement les légumes aux spaghetti pour garder de la mâche." },
+        { "id": 33, "title": "Ravioli ricotta épinards", "express": true, "lowGI": false, "noCheese": false, "tip": "Les protéines de la ricotta ralentissent la digestion des pâtes." },
+        { "id": 34, "title": "Flammekueche", "express": true, "lowGI": false, "noCheese": false, "tip": "Le croustillant de la pâte fine satisfait le besoin de mastication ; ajoute une salade." },
+        { "id": 35, "title": "Tagliatelles saumon sauce hollandaise", "express": true, "lowGI": false, "noCheese": true, "tip": "Cuis les tagliatelles al dente et commence par quelques bouchées de saumon." },
+        { "id": 36, "title": "Pâtes aux truffes", "express": true, "lowGI": false, "noCheese": false, "tip": "Arôme intense qui nourrit immédiatement le circuit de récompense." },
+        { "id": 37, "title": "Cordon bleu maison pâtes maison", "express": false, "lowGI": false, "noCheese": false, "tip": "Sers une portion délimitée avec quelques crudités croquantes." },
+        { "id": 38, "title": "Tartiflette", "express": false, "lowGI": false, "noCheese": false, "tip": "Accompagne impérativement d'une belle salade verte vinaigrée et de cornichons." },
+        { "id": 39, "title": "Médaillons de poulet champignons riz", "express": false, "lowGI": false, "noCheese": true, "tip": "Les champignons apportent de l'umami et du volume sans impact glycémique." },
+        { "id": 40, "title": "Bruschetta", "express": true, "lowGI": false, "noCheese": false, "tip": "Le pain grillé très croustillant calme le besoin de mastication du soir." },
+        { "id": 41, "title": "Omelette pdt salade", "express": true, "lowGI": false, "noCheese": true, "tip": "Mange la salade vinaigrée en premier pour réduire le pic des pommes de terre." },
+        { "id": 42, "title": "Bo bun de bœuf", "express": false, "lowGI": true, "noCheese": true, "tip": "Explosion de croquant, frais, chaud et acide : le plat idéal pour un profil AuDHD." },
+        { "id": 43, "title": "Poulet chorizo poivrons", "express": false, "lowGI": true, "noCheese": true, "tip": "IG bas à très forte intensité aromatique : zéro frustration sensorielle." },
+        { "id": 44, "title": "Poisson meunière", "express": true, "lowGI": false, "noCheese": true, "tip": "Accompagne de légumes verts croquants et d'un filet de citron." },
+        { "id": 45, "title": "Pizzas maison", "express": false, "lowGI": false, "noCheese": false, "tip": "Accompagne d'une poignée de roquette ou salade croquante vinaigrée." },
+        { "id": 46, "title": "Filet mignon pommes de terre rissolées", "express": false, "lowGI": false, "noCheese": true, "tip": "Ajoute 2 cornichons croquants pour l'acidité et la mâche." },
+        { "id": 47, "title": "Poêlée parisienne", "express": true, "lowGI": false, "noCheese": true, "tip": "Accompagne d'une source de protéines simple pour la satiété du soir." },
+        { "id": 48, "title": "Saumon papillotes poireaux", "express": false, "lowGI": true, "noCheese": true, "tip": "IG bas exemplaire : oméga-3 + fibres douces des poireaux pour un sommeil calme." },
+        { "id": 49, "title": "Paupiettes julienne riz", "express": false, "lowGI": false, "noCheese": true, "tip": "Mange la julienne de légumes et la paupiette en premier." },
+        { "id": 50, "title": "Cordon bleu petits pois carottes", "express": true, "lowGI": false, "noCheese": false, "tip": "Les petits pois et carottes apportent des fibres qui stabilisent la glycémie." },
+        { "id": 51, "title": "Poulet sauce coco riz", "express": false, "lowGI": false, "noCheese": true, "tip": "Le lait de coco et le poulet procurent une satiété rapide et durable." },
+        { "id": 52, "title": "Pâtes Mac and cheese", "express": true, "lowGI": false, "noCheese": false, "tip": "Sers une portion mesurée avec une salade croquante pour équilibrer." },
+        { "id": 53, "title": "Sauté de porc caramel nouilles ramen légumes wok", "express": false, "lowGI": false, "noCheese": true, "tip": "Protéines du porc + fibres des légumes wok : garde une dose stricte de nouilles." },
+        { "id": 54, "title": "Courge spaghetti carbonara", "express": false, "lowGI": true, "noCheese": false, "tip": "Substitution brillante à IG bas : tout le plaisir de la carbo sans le pic de glucides." },
+        { "id": 55, "title": "Tagliatelles épinards", "express": true, "lowGI": false, "noCheese": false, "tip": "Cuis les tagliatelles al dente avec une belle dose d'épinards." },
+        { "id": 56, "title": "Gratin saumon fondue de poireaux pommes de terre patate douce", "express": false, "lowGI": false, "noCheese": false, "tip": "La patate douce adoucit la charge glycémique de la purée." },
+        { "id": 57, "title": "Carbonara butternut", "express": false, "lowGI": true, "noCheese": false, "tip": "Version IG bas réconfortante et douce pour le système nerveux." },
+        { "id": 58, "title": "Échine de porc tomate riz", "express": false, "lowGI": false, "noCheese": true, "tip": "Garde une portion mesurée de riz à côté de l'échine." },
+        { "id": 59, "title": "Poulet champignons riz crème", "express": false, "lowGI": false, "noCheese": true, "tip": "Les champignons apportent de l'umami et du volume sans pic glycémique." },
+        { "id": 60, "title": "Pâtes butternut", "express": false, "lowGI": false, "noCheese": true, "tip": "La courge fondante apporte des fibres qui freinent l'absorption des pâtes." },
+        { "id": 61, "title": "Blanquette de poulet", "express": false, "lowGI": false, "noCheese": true, "tip": "Accompagne d'une petite portion de riz ou de légumes verts croquants." },
+        { "id": 62, "title": "Spaghetti sardines", "express": true, "lowGI": false, "noCheese": true, "tip": "Les oméga-3 des sardines abaissent l'impact des spaghetti al dente." },
+        { "id": 63, "title": "Beignets de crevettes nouilles au caramel julienne de légumes", "express": false, "lowGI": false, "noCheese": true, "tip": "Le croustillant des beignets et le croquant de la julienne comblent le besoin sensoriel." },
+        { "id": 64, "title": "Carpaccio de bœuf pommes rissolées salade", "express": true, "lowGI": false, "noCheese": true, "tip": "Commence par la salade et le carpaccio citronné avant les pommes rissolées." },
+        { "id": 65, "title": "Nems riz légumes wok", "express": true, "lowGI": false, "noCheese": true, "tip": "Enroule les nems dans des feuilles de salade croquante avec menthe pour la fraîcheur." },
+        { "id": 66, "title": "Riz cantonais", "express": true, "lowGI": false, "noCheese": true, "tip": "Les œufs et petits pois du riz cantonais améliorent son profil glycémique." },
+        { "id": 67, "title": "Wrap chaud poulet bacon cheddar salade", "express": true, "lowGI": false, "noCheese": false, "tip": "Garnis généreusement de salade croquante et de poulet." },
+        { "id": 68, "title": "Gratin de chou fleur", "express": false, "lowGI": true, "noCheese": false, "tip": "IG bas naturel : parfait le soir pour éviter toute somnolence digestive." },
+        { "id": 69, "title": "Poisson coco", "express": false, "lowGI": true, "noCheese": true, "tip": "Assiette légère et parfumée qui apaise les envies sucrées." },
+        { "id": 70, "title": "Aiguillettes de canard nouilles ramen au caramel julienne", "express": false, "lowGI": false, "noCheese": true, "tip": "Fais sauter la julienne avec le canard et dose précisément les nouilles." },
+        { "id": 71, "title": "Endives poitrine œuf", "express": false, "lowGI": true, "noCheese": true, "tip": "IG bas pur : amertume, croquant et protéines pour calmer les fringales." },
+        { "id": 72, "title": "Chili con carne", "express": false, "lowGI": true, "noCheese": true, "tip": "Les haricots rouges assurent un IG bas exemplaire et une longue satiété." },
+        { "id": 73, "title": "Hachis canard salade", "express": false, "lowGI": false, "noCheese": true, "tip": "Commence par quelques bouchées de salade vinaigrée avant le hachis." },
+        { "id": 74, "title": "Rôti de saumon sauce hollandaise pâtes fraîches", "express": false, "lowGI": false, "noCheese": true, "tip": "Les graisses du saumon et de la sauce lissent la réponse glycémique." },
+        { "id": 75, "title": "Burgers barbecue frites", "express": true, "lowGI": false, "noCheese": false, "tip": "Mets du croquant dans le burger (cornichons, oignons, salade) et limite les frites." },
+        { "id": 76, "title": "Galettes avoines salées", "express": true, "lowGI": true, "noCheese": false, "tip": "Les flocons d'avoine apportent des fibres qui stabilisent la glycémie du soir." },
+        { "id": 77, "title": "Saucisse de Toulouse haricots verts riz", "express": false, "lowGI": false, "noCheese": true, "tip": "Mange les haricots verts et la saucisse avant la petite portion de riz." },
+        { "id": 78, "title": "Filet de limande meunière riz julienne de légumes", "express": true, "lowGI": false, "noCheese": true, "tip": "Démarre par la julienne de légumes et la limande avant le riz." },
+        { "id": 79, "title": "Tarte aux poireaux salade", "express": false, "lowGI": false, "noCheese": true, "tip": "Commence par la salade verte bien vinaigrée pour amortir la pâte brisée." },
+        { "id": 80, "title": "Dos de cabillaud haricots verts riz", "express": true, "lowGI": true, "noCheese": true, "tip": "Commence par les haricots verts et le cabillaud avant de toucher au riz." },
+        { "id": 81, "title": "Paupiettes riz pâtes julienne", "express": false, "lowGI": false, "noCheese": true, "tip": "Mange la julienne et la paupiette avant les féculents." },
+        { "id": 82, "title": "Fondue de poireaux", "express": false, "lowGI": true, "noCheese": true, "tip": "IG bas très léger pour la digestion nocturne." },
+        { "id": 83, "title": "Gratin de pâtes aux légumes", "express": false, "lowGI": false, "noCheese": false, "tip": "Les légumes augmentent la densité en fibres du gratin." },
+        { "id": 84, "title": "Lasagnes classiques", "express": false, "lowGI": false, "noCheese": false, "tip": "Sers une portion délimitée avec une poignée de crudités croquantes à côté." },
+        { "id": 85, "title": "Gratin de chair à saucisse patate douce pommes de terre", "express": false, "lowGI": false, "noCheese": false, "tip": "Accompagne d'une salade verte croquante." },
+        { "id": 86, "title": "Gratin dauphinois filet mignon", "express": false, "lowGI": false, "noCheese": false, "tip": "Commence par le filet mignon et une salade croquante." },
+        { "id": 87, "title": "Osso bucco à la milanaise", "express": false, "lowGI": false, "noCheese": true, "tip": "Protéines fondantes et aromates intenses : satiété longue durée." },
+        { "id": 88, "title": "Tournedos Rossini", "express": false, "lowGI": false, "noCheese": true, "tip": "Repas plaisir à haute densité protéique et lipidique : zéro pic de sucre." },
+        { "id": 89, "title": "Tortilla et salade", "express": true, "lowGI": true, "noCheese": true, "tip": "Les œufs et le refroidissement partiel des pommes de terre abaissent l'index glycémique." },
+        { "id": 90, "title": "Lapin au cidre", "express": false, "lowGI": false, "noCheese": true, "tip": "Viande maigre très rassasiante : accompagne de légumes verts ou d'un peu de riz." },
+        { "id": 91, "title": "Bolo végé", "express": false, "lowGI": true, "noCheese": true, "tip": "Protéines végétales et fibres lentes : diffusion énergétique régulière." },
+        { "id": 92, "title": "Riz façon Kabsa", "express": false, "lowGI": false, "noCheese": true, "tip": "Les épices chaudes saturent les papilles et coupent l'envie de grignoter après." },
+        { "id": 93, "title": "Pâtes au thon express", "express": true, "lowGI": false, "noCheese": true, "tip": "Ajoute un filet de jus de citron et des câpres pour abaisser l'IG des pâtes." },
+        { "id": 94, "title": "Chili aux cacahuètes", "express": false, "lowGI": true, "noCheese": true, "tip": "Les légumineuses et le croquant des cacahuètes assurent un IG bas exemplaire." },
+        { "id": 95, "title": "Wok de légumes sauce soja cacahuètes nouilles ramen", "express": true, "lowGI": false, "noCheese": true, "tip": "Le croquant des cacahuètes et l'umami du soja comblent immédiatement la dopamine." },
+        { "id": 96, "title": "Pâtes au saumon fondue de poireaux", "express": false, "lowGI": false, "noCheese": true, "tip": "Mélange beaucoup de fondue de poireaux aux pâtes pour augmenter le volume." },
+        { "id": 97, "title": "Houmous d'avocat avec naan maison", "express": false, "lowGI": true, "noCheese": true, "tip": "Les pois chiches et l'avocat offrent des fibres et bons gras à IG bas." },
+        { "id": 98, "title": "Lasagnes bolognaise avec courgettes", "express": false, "lowGI": false, "noCheese": false, "tip": "L'ajout de courgettes allège le plat et augmente le volume rassasiant." },
+        { "id": 99, "title": "Pâtes au foie gras poireaux", "express": true, "lowGI": false, "noCheese": true, "tip": "Les lipides et les fibres des poireaux ralentissent l'absorption des pâtes al dente." },
+        { "id": 100, "title": "Pâtes sauce fromage épinards brocolis", "express": true, "lowGI": false, "noCheese": false, "tip": "Les légumes verts apportent des fibres qui ralentissent l'absorption." },
+        { "id": 101, "title": "Croque monsieur enfants sandwich œuf dessus", "express": true, "lowGI": false, "noCheese": false, "tip": "L'œuf sur le dessus apporte des protéines supplémentaires rassasiantes." },
+        { "id": 102, "title": "Poulet au chorizo", "express": true, "lowGI": true, "noCheese": true, "tip": "Très riche en protéines et saveurs épicées : zéro envie de sucre après." },
+        { "id": 103, "title": "Dos de cabillaud poivrons crevettes sauce fumet de poisson", "express": false, "lowGI": true, "noCheese": true, "tip": "Assiette ultra protéinée à IG bas : récupération nerveuse optimale." },
+        { "id": 104, "title": "Légumes poitrine pain au four huile d'olive fromage", "express": false, "lowGI": false, "noCheese": false, "tip": "Commence par les légumes rôtis et la poitrine avant le pain grillé." },
+        { "id": 105, "title": "Riz cantonais maison poisson meunière", "express": false, "lowGI": false, "noCheese": true, "tip": "Mange le poisson citronné en priorité avant la portion de riz." },
+        { "id": 106, "title": "Nouilles sardines légumes grillés crème", "express": true, "lowGI": false, "noCheese": true, "tip": "Mélange généreusement les légumes grillés aux nouilles pour garder de la mâche." },
+        { "id": 107, "title": "Tarte thon tomates", "express": true, "lowGI": false, "noCheese": true, "tip": "Riche en protéines grâce au thon : accompagne d'une salade croquante." },
+        { "id": 108, "title": "Tagliatelles épinards ail crème pesto vert", "express": true, "lowGI": false, "noCheese": false, "tip": "Les lipides du pesto et les fibres des épinards lissent l'absorption des pâtes." },
+        { "id": 109, "title": "Feuilletés individuels saumon ou jambon", "express": true, "lowGI": false, "noCheese": true, "tip": "Accompagne d'une belle salade croquante vinaigrée." },
+        { "id": 110, "title": "Spaghetti potiron crème chèvre poitrine oignons cacahuètes", "express": false, "lowGI": false, "noCheese": false, "tip": "Le croquant des cacahuètes et les protéines de la poitrine ralentissent la digestion." },
+        { "id": 111, "title": "Tarte brisée fond purée pdt agneau veau ossau iraty fondue de poireaux", "express": false, "lowGI": false, "noCheese": false, "tip": "Plat complet très riche : sers une part nette avec une salade vinaigrée." },
+        { "id": 112, "title": "Tarte potiron chèvre dinde miel cajou", "express": false, "lowGI": false, "noCheese": false, "tip": "Le croquant des noix de cajou et les protéines de dinde équilibrent le miel." },
+        { "id": 113, "title": "Tarte Philadelphia Boursin thon tagliatelles de courgettes", "express": false, "lowGI": false, "noCheese": false, "tip": "Les courgettes et le thon allègent l'impact de la pâte." },
+        { "id": 114, "title": "Tagliatelles de courgettes poivrons crevettes cacahuètes sauce soja nouilles mangue", "express": false, "lowGI": false, "noCheese": true, "tip": "Ultra riche en textures croquantes et saveurs fraîches : zéro frustration." },
+        { "id": 115, "title": "Gratin pommes de terre rondelles crues poireaux poêlés pilons de poulet crème liquide", "express": false, "lowGI": false, "noCheese": true, "tip": "Mange les pilons de poulet et les poireaux en priorité." },
+        { "id": 116, "title": "Linguine moelle de bœuf échalotes sauce crème", "express": false, "lowGI": false, "noCheese": true, "tip": "Cuis les linguine al dente et savoure lentement." },
+        { "id": 117, "title": "Farfalle sauce poivrons ricotta crème fraîche pesto rouge miel", "express": false, "lowGI": false, "noCheese": false, "tip": "La ricotta et le pesto apportent des protéines et lipides qui tamponnent le miel." },
+        { "id": 118, "title": "Spaetzle poulet épinards champignons échalotes ail bouillon volaille crème légère", "express": false, "lowGI": false, "noCheese": true, "tip": "Fais dorer les spaetzle à la poêle avec le poulet pour conserver de la mâche." }
+      ]
+    }
+    </script>
+
+    <!-- =================================================================== -->
+    <!-- LOGIQUE JAVASCRIPT ROBUSTE (DÉLÉGATION D'ÉVÉNEMENTS & HISTORIQUE)   -->
+    <!-- =================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const STORAGE_KEY = 'sas_19h30_emmanuelle_v7';
+            const SEED = JSON.parse(document.getElementById('app-seed-data').textContent);
+
+            const sensoryDrinks = [
+                {
+                    title: "Choc thermique & acide",
+                    recipe: "Grand verre d'eau très pétillante glacée + jus d'un demi-citron vert pressé + 2 lamelles de gingembre frais."
+                },
+                {
+                    title: "Infusion glacée amère & aromatique",
+                    recipe: "Infusion d'hibiscus ou de romarin refroidie avec glaçons, zeste d'orange et une pointe de citron."
+                },
+                {
+                    title: "Tonic sec sans sucre",
+                    recipe: "Tonic amer sans sucre sur lit de glaçons + rondelle de concombre croquant et poivre noir concassé."
+                }
+            ];
+
+            const decompressionGestures = SEED.gestures;
+
+            const defaultState = {
+                meals: JSON.parse(JSON.stringify(SEED.meals)),
+                pinnedDinner: null,
+                anchor: JSON.parse(JSON.stringify(SEED.anchor)),
+                contradictions: JSON.parse(JSON.stringify(SEED.contradictions)),
+                deconstructions: JSON.parse(JSON.stringify(SEED.deconstructions)),
+                essentials: JSON.parse(JSON.stringify(SEED.essentials)),
+                trackingHistory: []
+            };
+
+            let appState = loadState();
+            let timerInterval = null;
+            let timerRemaining = 0;
+            let timerRunning = false;
+            let loopIndex = 0;
+            let loopCount = 1;
+            let activeMealFilter = 'all';
+            let currentHighlightedMealId = null;
+            let isMealDrawerOpen = false;
+            let mealSearchQuery = '';
+            let drinkIndex = 0;
+            let gestureIndex = 0;
+            let isAllGesturesOpen = false;
+
+            let currentTrackingDraft = {
+                dinnerCap: true,
+                calmEvening: false,
+                clearMorning: false
+            };
+
+            function loadState() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        if (!Array.isArray(parsed.meals)) {
+                            parsed.meals = JSON.parse(JSON.stringify(SEED.meals));
+                        }
+                        if (!Array.isArray(parsed.trackingHistory)) {
+                            parsed.trackingHistory = [];
+                        }
+                        return parsed;
+                    }
+                } catch (e) {
+                    console.error("Erreur lecture localStorage", e);
+                }
+                return JSON.parse(JSON.stringify(defaultState));
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                } catch (e) {
+                    console.error("Erreur sauvegarde localStorage", e);
+                }
+            }
+
+            function escapeHTML(str) {
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                toast.textContent = msg;
+                toast.classList.remove('opacity-0');
+                setTimeout(() => toast.classList.add('opacity-0'), 2400);
+            }
+
+            // =====================================================================
+            // ILLUSTRATIONS SVG ORGANIQUES POUR LES 4 SAS HORAIRES
+            // =====================================================================
+            const sasIllustrations = {
+                '1600': `
+                    <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 animate-float" fill="none">
+                        <circle cx="60" cy="60" r="54" fill="#DBEAFE"/>
+                        <circle cx="60" cy="60" r="40" fill="#EFF6FF"/>
+                        <circle cx="60" cy="48" r="16" fill="#38BDF8"/>
+                        <path d="M26 76C36 68 48 68 60 76C72 84 84 84 94 76" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M34 88C44 82 52 82 60 88C68 94 76 94 86 88" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+                    </svg>`,
+                '1800': `
+                    <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 animate-float" fill="none">
+                        <circle cx="60" cy="60" r="54" fill="#E0F2FE"/>
+                        <path d="M28 62H92C92 79 78 90 60 90C42 90 28 79 28 62Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M44 48C44 42 49 39 49 33" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M60 45C60 39 65 36 65 30" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M76 48C76 42 81 39 81 33" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+                    </svg>`,
+                '1900': `
+                    <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 animate-float" fill="none">
+                        <circle cx="60" cy="60" r="54" fill="#DBEAFE"/>
+                        <circle cx="60" cy="62" r="34" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4.5"/>
+                        <path d="M60 28V62L88 78" stroke="#93C5FD" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="48" cy="52" r="8" fill="#38BDF8"/>
+                        <circle cx="71" cy="50" r="6" fill="#16A34A"/>
+                        <rect x="46" y="68" width="24" height="10" rx="5" fill="#1D4ED8"/>
+                    </svg>`,
+                '1930': `
+                    <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 animate-float" fill="none">
+                        <circle cx="60" cy="60" r="54" fill="#E0E7FF"/>
+                        <path d="M60 24L86 35V58C86 76 74.8 91.2 60 96C45.2 91.2 34 76 34 58V35L60 24Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M49 60L57 68L73 51" stroke="#16A34A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>`
+            };
+
+            // =====================================================================
+            // DONNÉES DES 4 SAS HORAIRES
+            // =====================================================================
+            const sasData = {
+                '1600': {
+                    badge: "SAS 1 · 16h00 — ANTICIPATION & COLLATION",
+                    title: "Prendre une collation et choisir le dîner",
+                    description: "L'esprit est encore disponible : fais une collation protéinée et choisis le dîner du soir dès maintenant pour éviter l'improvisation.",
+                    actions: [
+                        "Prendre une collation protéinée (Skyr, œuf, oléagineux...) pour tenir sans creux jusqu'au dîner.",
+                        "Choisir le dîner dès maintenant parmi tes vrais repas habituels et l'épingler pour ce soir.",
+                        "Préparer ou anticiper ce qui peut l'être avant la fin d'après-midi."
+                    ],
+                    ctaLabel: "Choisir le dîner maintenant",
+                    ctaType: "batterie"
+                },
+                '1800': {
+                    badge: "SAS 2 · 18h00 — DÉCOMPRESSION DU SOIR",
+                    title: "Faire redescendre la pression de la journée",
+                    description: "Prends un temps simple avant le tunnel des enfants : bain, douche, se laver les mains, infusion, jus de citron eau pétillante froide, s'allonger 5 min sans tel, mettre mon pyjama, sortir 3 min, s'enrouler dans un plaid, regarder dehors 2 min, lire qq pages, fermer les yeux et respirer.",
+                    actions: [
+                        "Eau & chaleur : bain, douche chaude, se laver les mains lentement à l'eau chaude.",
+                        "Pause & confort : mettre mon pyjama, s'enrouler dans un plaid, s'allonger 5 min sans tel.",
+                        "Air & calme : sortir 3 min, regarder dehors 2 min, boire une infusion ou jus de citron eau pétillante froide, lire qq pages, fermer les yeux et respirer."
+                    ],
+                    ctaLabel: "Piocher un geste de décompression",
+                    ctaType: "surcharge"
+                },
+                '1900': {
+                    badge: "SAS 3 · 19h00 — DÎNER DES ENFANTS / REPAS PARENTS",
+                    title: "Assiette posée · Éviter le grignotage debout",
+                    description: "Pendant que les enfants dînent, prépare et pose ton assiette clairement (protéines + féculents al dente + croquant/acidité, zéro plat sur la table) pour éviter de piocher au passage.",
+                    actions: [
+                        "Composer une assiette claire (protéines, féculents al dente, croquant/acidité) et zéro plat sur la table.",
+                        "Éviter le grignotage debout pendant la préparation du repas.",
+                        "Activer ton geste d'ancrage (pouce dans la main → plage) en entrant dans la cuisine."
+                    ],
+                    ctaLabel: "Activer ancrage & satiété",
+                    ctaType: "faim"
+                },
+                '1930': {
+                    badge: "SAS 4 · 19h30 — LES ENFANTS MONTENT",
+                    title: "Ancrage plage, 2 idées opposées & boisson fraîche",
+                    description: "Les enfants montent dans leurs chambres : tiens ton pouce dans ta main, visualise la plage depuis ton salon et désamorce les impulsions.",
+                    actions: [
+                        "Tenir ton pouce dans ta main : plage chaude, mer douce, calme, seule, sans pression.",
+                        "Confronter les 2 idées opposées en Mode Boucle pour désamorcer l'envie.",
+                        "Privilégier une boisson fraîche et tonique sans alcool ni sucre."
+                    ],
+                    ctaLabel: "Mode Boucle (2 idées opposées)",
+                    ctaType: "loop",
+                    ctaSecondaryLabel: "Shoot de dopamine",
+                    ctaSecondaryType: "dopamine"
+                }
+            };
+
+            function renderPinnedDinner() {
+                const card = document.getElementById('pinned-dinner-card');
+                const titleEl = document.getElementById('pinned-dinner-title');
+                if (appState.pinnedDinner) {
+                    titleEl.textContent = appState.pinnedDinner;
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            }
+
+            let manualSasOverride = null;
+
+            function detectCurrentSasKey() {
+                if (manualSasOverride) return manualSasOverride;
+
+                const now = new Date();
+                const minutes = now.getHours() * 60 + now.getMinutes();
+
+                if (minutes < 17 * 60 + 30) return '1600';
+                if (minutes < 18 * 60 + 45) return '1800';
+                if (minutes < 19 * 60 + 25) return '1900';
+                return '1930';
+            }
+
+            function renderSasBanner() {
+                const activeKey = detectCurrentSasKey();
+                const data = sasData[activeKey];
+
+                ['1600', '1800', '1900', '1930'].forEach(k => {
+                    const btn = document.getElementById(`step-${k}`);
+                    if (k === activeKey) {
+                        btn.className = "py-2.5 px-2 rounded-full text-xs font-extrabold bg-cobalt text-white shadow-2xs transition-all cursor-pointer";
+                    } else {
+                        btn.className = "py-2.5 px-2 rounded-full text-xs font-bold text-slate-600 hover:bg-white transition-all cursor-pointer";
+                    }
+                });
+
+                const pinnedNoticeHtml = ((activeKey === '1600' || activeKey === '1900') && appState.pinnedDinner) ? `
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Dîner validé pour ce soir</span>
+                            <p class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${escapeHTML(appState.pinnedDinner)}</p>
+                        </div>
+                        <button type="button" data-action-modal="batterie" class="text-xs font-extrabold text-emerald-900 bg-white px-3 py-1.5 rounded-full border border-emerald-300 shrink-0 cursor-pointer">
+                            Modifier
+                        </button>
+                    </div>
+                ` : '';
+
+                const container = document.getElementById('sas-content');
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="space-y-2">
+                                <div class="inline-flex items-center gap-2 text-[11px] font-extrabold tracking-wider uppercase text-blue-900 bg-sky-100 border border-sky-300 px-3.5 py-1 rounded-full">
+                                    <span class="w-2 h-2 rounded-full bg-cobalt animate-pulse"></span>
+                                    ${escapeHTML(data.badge)}
+                                </div>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">${escapeHTML(data.title)}</h2>
+                                <p class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">${escapeHTML(data.description)}</p>
+                            </div>
+                            ${sasIllustrations[activeKey]}
+                        </div>
+
+                        ${pinnedNoticeHtml}
+
+                        <ul class="space-y-2.5 bg-ice p-4 rounded-2xl border border-sky-200">
+                            ${data.actions.map(act => `
+                                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 font-medium">
+                                    <svg class="w-4 h-4 text-emeraldOk shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                    <span>${escapeHTML(act)}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+
+                        <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                            <button type="button" data-sas-cta="${data.ctaType}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cobalt hover:bg-blue-800 active:scale-[0.98] text-white text-sm font-extrabold px-6 py-3.5 rounded-full shadow-md transition-all cursor-pointer">
+                                <span class="pointer-events-none">${escapeHTML(data.ctaLabel)}</span>
+                                <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                            ${data.ctaSecondaryLabel ? `
+                                <button type="button" data-sas-cta="${data.ctaSecondaryType}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sky-100 hover:bg-sky-200 text-blue-900 border border-sky-300 text-sm font-extrabold px-5 py-3.5 rounded-full transition-all cursor-pointer">
+                                    <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                                    <span class="pointer-events-none">${escapeHTML(data.ctaSecondaryLabel)}</span>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+
+
+            function switchTab(tabId) {
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+                document.getElementById(`tab-${tabId}`).classList.add('active');
+
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.className = "nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full text-slate-700 hover:bg-white/80 font-extrabold text-xs transition-all cursor-pointer";
+                });
+                const activeBtn = document.getElementById(`nav-${tabId}`);
+                activeBtn.className = "nav-btn flex items-center justify-center gap-2 py-2 px-3 rounded-full bg-cobalt text-white font-extrabold text-xs shadow-2xs transition-all cursor-pointer";
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // =====================================================================
+            // GESTION DES MINUTEURS
+            // =====================================================================
+            function clearTimer() {
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+                timerRunning = false;
+            }
+
+            function setTimerDuration(seconds, autoStart = false) {
+                clearTimer();
+                timerRemaining = seconds;
+                updateTimerUI();
+                const toggleBtn = document.getElementById('btn-timer-toggle');
+                if (toggleBtn) toggleBtn.textContent = "Démarrer";
+                if (autoStart) {
+                    toggleTimerPlayPause();
+                }
+            }
+
+            function toggleTimerPlayPause() {
+                const toggleBtn = document.getElementById('btn-timer-toggle');
+                if (timerRunning) {
+                    clearTimer();
+                    if (toggleBtn) toggleBtn.textContent = "Reprendre";
+                } else {
+                    if (timerRemaining <= 0) return;
+                    timerRunning = true;
+                    if (toggleBtn) toggleBtn.textContent = "Pause";
+                    timerInterval = setInterval(() => {
+                        timerRemaining--;
+                        updateTimerUI();
+                        if (timerRemaining <= 0) {
+                            clearTimer();
+                            if (toggleBtn) toggleBtn.textContent = "Terminé ✓";
+                            showToast("Minuteur terminé");
+                        }
+                    }, 1000);
+                }
+            }
+
+            function updateTimerUI() {
+                const el = document.getElementById('timer-display');
+                if (!el) return;
+                const m = String(Math.floor(timerRemaining / 60)).padStart(2, '0');
+                const s = String(timerRemaining % 60).padStart(2, '0');
+                el.textContent = `${m}:${s}`;
+            }
+
+            // =====================================================================
+            // MODALES INTERACTIVES
+            // =====================================================================
+            function openModalShell(titleText) {
+                clearTimer();
+                const modal = document.getElementById('action-modal');
+                document.getElementById('modal-title').textContent = titleText;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                return document.getElementById('modal-body');
+            }
+
+            function closeActionModal() {
+                clearTimer();
+                const modal = document.getElementById('action-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            function openActionModal(type) {
+                if (type === 'surcharge') {
+                    const body = openModalShell("Surcharge nerveuse · Décompression");
+                    gestureIndex = Math.floor(Math.random() * decompressionGestures.length);
+                    timerRemaining = decompressionGestures[gestureIndex].minutes * 60;
+                    timerRunning = false;
+                    isAllGesturesOpen = false;
+                    renderSurchargeModal(body);
+                } else if (type === 'faim') {
+                    const body = openModalShell("Faux signal de faim · Satiété 15 min");
+                    const sample = appState.deconstructions[0];
+                    timerRemaining = 900;
+                    timerRunning = false;
+                    body.innerHTML = `
+                        <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 space-y-1.5">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-blue-800">Déconstruction biochimique</p>
+                            <p class="text-sm font-extrabold text-slate-900">${escapeHTML(sample.food)}</p>
+                            <p class="text-xs text-slate-700 font-medium leading-relaxed">${escapeHTML(sample.impact)}</p>
+                        </div>
+
+                        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 space-y-1">
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800">Ton ancrage psy</p>
+                            <p class="text-xs font-extrabold text-slate-900">${escapeHTML(appState.anchor.gesture)}</p>
+                            <p class="text-xs text-slate-600 italic">« ${escapeHTML(appState.anchor.scene)} »</p>
+                        </div>
+
+                        <div class="text-center bg-ice rounded-3xl p-5 border-2 border-sky-200 space-y-3">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Temps de montée de la satiété (15 min)</p>
+                            <p class="text-xs text-slate-700 font-medium">Mâche lentement, pose les couverts entre deux bouchées et laisse la satiété monter.</p>
+                            <div id="timer-display" class="text-5xl font-extrabold text-ocean font-mono">15:00</div>
+                            <div class="flex justify-center gap-2.5">
+                                <button type="button" id="btn-timer-toggle" class="bg-cobalt hover:bg-blue-800 text-white text-xs font-extrabold px-6 py-3 rounded-full shadow-2xs cursor-pointer">Démarrer 15 min</button>
+                                <button type="button" data-timer-reset="900" class="bg-white border-2 border-sky-200 text-slate-700 text-xs font-extrabold px-4 py-3 rounded-full cursor-pointer">Réinitialiser</button>
+                            </div>
+                        </div>
+                    `;
+                } else if (type === 'dopamine') {
+                    const body = openModalShell("Shoot de dopamine · 19h30");
+                    renderDopamineModal(body);
+                } else if (type === 'batterie') {
+                    const body = openModalShell(`Choisir le dîner · Tes repas (${appState.meals.length})`);
+                    activeMealFilter = 'all';
+                    currentHighlightedMealId = null;
+                    isMealDrawerOpen = false;
+                    mealSearchQuery = '';
+                    renderBatteryZeroModal(body, true);
+                }
+            }
+
+            function renderSurchargeModal(container) {
+                const currentGesture = decompressionGestures[gestureIndex % decompressionGestures.length];
+                const m = String(Math.floor(timerRemaining / 60)).padStart(2, '0');
+                const s = String(timerRemaining % 60).padStart(2, '0');
+
+                container.innerHTML = `
+                    <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 space-y-1.5">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-blue-800">Ton geste d'ancrage (Psy)</p>
+                        <p class="text-sm font-extrabold text-slate-900">${escapeHTML(appState.anchor.gesture)}</p>
+                        <p class="text-xs text-slate-700 italic">« ${escapeHTML(appState.anchor.scene)} »</p>
+                    </div>
+
+                    <div class="p-5 rounded-3xl bg-gradient-to-br from-white to-sky-50 border-2 border-blue-400 shadow-soft space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-900 bg-sky-100 border border-sky-300 px-3 py-1 rounded-full">
+                                Geste suggéré (${currentGesture.minutes} min)
+                            </span>
+                            <button type="button" id="btn-next-gesture" class="text-xs font-extrabold text-cobalt bg-white hover:bg-sky-50 px-3.5 py-1.5 rounded-full border border-sky-300 transition-colors cursor-pointer">
+                                ↻ Autre geste
+                            </button>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-slate-900 leading-snug">${escapeHTML(currentGesture.title)}</h4>
+                        <p class="text-xs text-slate-700 font-medium leading-relaxed">${escapeHTML(currentGesture.detail)}</p>
+                    </div>
+
+                    <div class="text-center bg-ice rounded-3xl p-5 border-2 border-sky-200 space-y-3.5">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Minuteur de pause</p>
+                        <div id="timer-display" class="text-5xl font-extrabold text-cobalt font-mono">${m}:${s}</div>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <button type="button" data-timer-preset="120" class="bg-sky-100 hover:bg-sky-200 text-blue-900 border border-sky-300 text-xs font-extrabold px-3.5 py-2 rounded-full cursor-pointer">2 min</button>
+                            <button type="button" data-timer-preset="180" class="bg-sky-100 hover:bg-sky-200 text-blue-900 border border-sky-300 text-xs font-extrabold px-3.5 py-2 rounded-full cursor-pointer">3 min</button>
+                            <button type="button" data-timer-preset="300" class="bg-sky-100 hover:bg-sky-200 text-blue-900 border border-sky-300 text-xs font-extrabold px-3.5 py-2 rounded-full cursor-pointer">5 min</button>
+                            <button type="button" data-timer-preset="1500" class="bg-sky-100 hover:bg-sky-200 text-blue-900 border border-sky-300 text-xs font-extrabold px-3.5 py-2 rounded-full cursor-pointer">25 min (Bain)</button>
+                        </div>
+                        <div class="flex justify-center gap-2.5 pt-1">
+                            <button type="button" id="btn-timer-toggle" class="bg-cobalt hover:bg-blue-800 text-white text-xs font-extrabold px-6 py-3 rounded-full shadow-2xs cursor-pointer">${timerRunning ? 'Pause' : 'Démarrer'}</button>
+                            <button type="button" data-timer-reset="${currentGesture.minutes * 60}" class="bg-white border-2 border-sky-200 text-slate-700 text-xs font-extrabold px-4 py-3 rounded-full cursor-pointer">Réinitialiser</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <button type="button" id="btn-toggle-all-gestures" class="w-full py-2.5 px-4 rounded-full bg-ice hover:bg-sky-100 text-blue-900 border border-sky-300 text-xs font-extrabold flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                            <span>${isAllGesturesOpen ? '▲ Masquer mes 12 gestes' : '▼ Voir mes 12 gestes de décompression'}</span>
+                        </button>
+
+                        ${isAllGesturesOpen ? `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                                ${decompressionGestures.map((g, idx) => `
+                                    <button type="button" data-pick-gesture="${idx}" class="text-left p-3 rounded-2xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${idx === (gestureIndex % decompressionGestures.length) ? 'bg-blue-100 border-blue-400 text-blue-950 font-extrabold' : 'bg-white hover:bg-sky-50 border-sky-200 text-slate-800 font-semibold'}">
+                                        <span class="text-xs leading-snug pointer-events-none">${escapeHTML(g.title)}</span>
+                                        <span class="text-[10px] font-extrabold text-blue-800 bg-sky-100 px-2 py-0.5 rounded-full shrink-0 pointer-events-none">${g.minutes}m</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            function renderDopamineModal(container) {
+                const drink = sensoryDrinks[drinkIndex % sensoryDrinks.length];
+                container.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-300">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600">Idée réflexe de 19h30</span>
+                            <p class="text-xs sm:text-sm text-slate-700 font-semibold line-through mt-1">« Un verre d'alcool ou quelque chose de sucré va me détendre. »</p>
+                        </div>
+                        <div class="p-5 rounded-3xl bg-cobalt text-white shadow-md">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Idée opposée</span>
+                            <p class="text-sm sm:text-base font-extrabold mt-1 leading-relaxed">Détente apparente 20 min vs sommeil haché et fatigue nerveuse demain ; une boisson fraîche et tonique fait du bien sans contre-coup.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-3xl bg-ice border-2 border-sky-200 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800">Alternative sensorielle intense</span>
+                            <button type="button" id="btn-next-drink" class="text-xs font-extrabold text-cobalt bg-white px-3 py-1 rounded-full border border-sky-300 hover:bg-sky-50 cursor-pointer">
+                                ↻ Autre boisson
+                            </button>
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-900">${escapeHTML(drink.title)}</p>
+                        <p class="text-xs text-slate-700 font-medium leading-relaxed">${escapeHTML(drink.recipe)}</p>
+                    </div>
+
+                    <button type="button" id="btn-dopamine-loop" class="w-full text-xs font-extrabold bg-sky-100 hover:bg-sky-200 text-blue-900 py-3.5 rounded-full border border-sky-300 transition-colors cursor-pointer">
+                        Lancer le Mode Boucle (2 idées opposées)
+                    </button>
+                `;
+            }
+
+            // =====================================================================
+            // SÉLECTEUR DE REPAS (BATTERIE ZÉRO & BOUTON 16H00)
+            // =====================================================================
+            function getFilteredMeals() {
+                return appState.meals.filter(m => {
+                    if (activeMealFilter === 'express' && !m.express) return false;
+                    if (activeMealFilter === 'lowGI' && !m.lowGI) return false;
+                    if (activeMealFilter === 'dairyFree' && !m.noCheese) return false;
+
+                    if (mealSearchQuery.trim() !== '') {
+                        const q = mealSearchQuery.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                        const target = m.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                        if (!target.includes(q)) return false;
+                    }
+                    return true;
+                });
+            }
+
+            function renderMealDrawerItems(pool) {
+                if (pool.length === 0) {
+                    return `<p class="text-xs text-slate-500 text-center py-4">Aucun plat ne correspond à cette recherche.</p>`;
+                }
+                return pool.map(m => `
+                    <div data-select-meal="${m.id}" role="button" tabindex="0" class="w-full text-left p-3 rounded-2xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${m.id === currentHighlightedMealId ? 'bg-blue-100 border-blue-400 text-blue-950' : 'bg-white hover:bg-sky-50 border-sky-200 text-slate-800'}">
+                        <div class="min-w-0 flex-1 pointer-events-none">
+                            <p class="text-xs font-extrabold leading-snug">${escapeHTML(m.title)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            ${m.express ? `<span class="w-2 h-2 rounded-full bg-blue-600 pointer-events-none" title="Express"></span>` : ''}
+                            ${m.lowGI ? `<span class="w-2 h-2 rounded-full bg-cyan-500 pointer-events-none" title="IG Bas"></span>` : ''}
+                            ${m.noCheese ? `<span class="w-2 h-2 rounded-full bg-slate-500 pointer-events-none" title="Sans fromage"></span>` : ''}
+                            <button type="button" data-delete-meal="${m.id}" title="Supprimer définitivement ce repas" aria-label="Supprimer ce repas" class="ml-1 w-7 h-7 rounded-full bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 flex items-center justify-center transition-colors cursor-pointer">
+                                <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function renderBatteryZeroModal(container, pickInitial = false) {
+                const pool = getFilteredMeals();
+                if (pickInitial || currentHighlightedMealId === null) {
+                    const randomFirst = pool[Math.floor(Math.random() * pool.length)];
+                    currentHighlightedMealId = randomFirst ? randomFirst.id : null;
+                }
+
+                const selectedMeal = pool.find(m => m.id === currentHighlightedMealId) || pool[0];
+
+                const expressCount = appState.meals.filter(m => m.express).length;
+                const lowGICount = appState.meals.filter(m => m.lowGI).length;
+                const dairyFreeCount = appState.meals.filter(m => m.noCheese).length;
+
+                const filterButtons = [
+                    { key: 'all', label: `Tous (${appState.meals.length})` },
+                    { key: 'express', label: `Express (${expressCount})` },
+                    { key: 'lowGI', label: `IG Bas (${lowGICount})` },
+                    { key: 'dairyFree', label: `Sans fromage (${dairyFreeCount})` }
+                ];
+
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-xs text-slate-600 font-medium">Uniquement tes vrais repas habituels salés.</p>
+                            <span class="text-[11px] font-extrabold text-blue-900 bg-sky-100 border border-sky-300 px-3 py-1 rounded-full shrink-0">
+                                ${pool.length} / ${appState.meals.length} plats
+                            </span>
+                        </div>
+
+                        <!-- Filtres 1-tap en pilules -->
+                        <div class="flex flex-wrap gap-1.5">
+                            ${filterButtons.map(btn => `
+                                <button type="button" data-meal-filter="${btn.key}" class="text-xs font-extrabold px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${activeMealFilter === btn.key ? 'bg-cobalt text-white shadow-2xs' : 'bg-ice text-slate-700 border border-sky-200 hover:bg-sky-100'}">
+                                    ${btn.label}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        ${selectedMeal ? `
+                            <!-- Carte Repas Tiré au Sort + Bouton Supprimer -->
+                            <div class="p-5 rounded-3xl bg-gradient-to-br from-white to-sky-50 border-2 border-blue-400 shadow-soft space-y-3.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        ${selectedMeal.express ? `
+                                            <span class="text-[11px] font-extrabold bg-blue-100 text-blue-900 border border-blue-300 px-3 py-1 rounded-full">
+                                                Express
+                                            </span>
+                                        ` : ''}
+                                        ${selectedMeal.lowGI ? `
+                                            <span class="text-[11px] font-extrabold bg-cyan-100 text-cyan-900 border border-cyan-300 px-3 py-1 rounded-full">
+                                                IG Bas
+                                            </span>
+                                        ` : ''}
+                                        ${selectedMeal.noCheese ? `
+                                            <span class="text-[11px] font-extrabold bg-slate-100 text-slate-800 border border-slate-300 px-3 py-1 rounded-full">
+                                                Sans fromage
+                                            </span>
+                                        ` : ''}
+                                        ${(!selectedMeal.express && !selectedMeal.lowGI && !selectedMeal.noCheese) ? `
+                                            <span class="text-[11px] font-extrabold bg-sky-100 text-sky-900 border border-sky-300 px-3 py-1 rounded-full">
+                                                Repas habituel
+                                            </span>
+                                        ` : ''}
+                                    </div>
+
+                                    <button type="button" data-delete-meal="${selectedMeal.id}" title="Supprimer ce repas de ma liste" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-3 py-1.5 rounded-full shrink-0 transition-colors cursor-pointer">
+                                        <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                        <span class="pointer-events-none">Supprimer</span>
+                                    </button>
+                                </div>
+
+                                <h4 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${escapeHTML(selectedMeal.title)}</h4>
+
+                                <div class="p-3.5 rounded-2xl bg-sky-100/70 border border-sky-300 flex items-start gap-2.5">
+                                    <span class="text-cobalt font-extrabold text-sm shrink-0">✦</span>
+                                    <p class="text-xs text-blue-950 font-medium leading-relaxed"><strong>Repère assiette :</strong> ${escapeHTML(selectedMeal.tip)}</p>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="p-5 rounded-3xl bg-ice border-2 border-sky-200 text-center space-y-2">
+                                <p class="text-sm font-extrabold text-slate-800">Aucun repas dans ce filtre.</p>
+                                <button type="button" data-meal-filter="all" class="text-xs font-extrabold text-cobalt underline cursor-pointer">Afficher tous mes repas</button>
+                            </div>
+                        `}
+
+                        <!-- Bouton Autre idée & Validation pour ce soir -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                            <button type="button" id="btn-draw-meal" class="w-full bg-cobalt hover:bg-blue-800 active:scale-[0.98] text-white text-xs sm:text-sm font-extrabold py-3.5 px-4 rounded-full shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <span>↻ Autre idée</span>
+                            </button>
+                            <button type="button" id="btn-confirm-meal" class="w-full bg-emeraldOk hover:bg-green-700 active:scale-[0.98] text-white text-xs sm:text-sm font-extrabold py-3.5 px-4 rounded-full shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <span>✓ Valider pour ce soir</span>
+                            </button>
+                        </div>
+
+                        <!-- Tiroir de gestion : parcourir, supprimer, ajouter ou restaurer -->
+                        <div class="pt-1">
+                            <button type="button" id="btn-toggle-meal-drawer" class="w-full py-2.5 px-4 rounded-full bg-ice hover:bg-sky-100 text-blue-900 border border-sky-300 text-xs font-extrabold flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                                <span>${isMealDrawerOpen ? '▲ Masquer la gestion des repas' : `▼ Parcourir / chercher dans mes ${pool.length} repas`}</span>
+                            </button>
+
+                            ${isMealDrawerOpen ? `
+                                <div class="mt-3 p-4 rounded-3xl bg-ice border-2 border-sky-200 space-y-3">
+                                    <div class="flex items-center gap-2">
+                                        <input id="meal-search-input" type="text" value="${escapeHTML(mealSearchQuery)}" placeholder="Chercher un repas (ex: saumon, poireaux, tarte...)" class="w-full text-xs font-semibold bg-white border border-sky-300 rounded-full px-4 py-2.5 text-slate-900 focus:outline-none focus:border-cobalt">
+                                    </div>
+
+                                    <div class="flex items-center justify-between px-1">
+                                        <span id="meal-drawer-count" class="text-[11px] font-bold text-slate-600">${pool.length} plats affichés</span>
+                                        <button type="button" id="btn-reset-meals" class="text-[11px] font-extrabold text-blue-700 hover:underline cursor-pointer">
+                                            Restaurer la liste initiale
+                                        </button>
+                                    </div>
+
+                                    <div id="meal-drawer-list" class="max-h-52 overflow-y-auto space-y-1.5 pr-1">
+                                        ${renderMealDrawerItems(pool)}
+                                    </div>
+
+                                    <!-- Ajout d'un nouveau repas habituel -->
+                                    <div class="pt-2.5 border-t border-sky-200 space-y-2">
+                                        <p class="text-[11px] font-extrabold text-slate-800">Ajouter un repas habituel</p>
+                                        <input id="new-meal-title-input" type="text" placeholder="Nom du repas..." class="w-full text-xs font-semibold bg-white border border-sky-300 rounded-full px-4 py-2 text-slate-900 focus:outline-none focus:border-cobalt">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold text-slate-700">
+                                                <label class="inline-flex items-center gap-1 cursor-pointer">
+                                                    <input id="new-meal-express" type="checkbox" class="rounded text-cobalt"> Express
+                                                </label>
+                                                <label class="inline-flex items-center gap-1 cursor-pointer">
+                                                    <input id="new-meal-lowgi" type="checkbox" class="rounded text-cobalt"> IG Bas
+                                                </label>
+                                                <label class="inline-flex items-center gap-1 cursor-pointer">
+                                                    <input id="new-meal-nocheese" type="checkbox" class="rounded text-cobalt"> Sans fromage
+                                                </label>
+                                            </div>
+                                            <button type="button" id="btn-add-custom-meal" class="text-xs font-extrabold bg-cobalt hover:bg-blue-800 text-white px-4 py-2 rounded-full transition-colors cursor-pointer">
+                                                + Ajouter
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // =====================================================================
+            // MODE BOUCLE INTENSIVE (PILIER 2 : 2 IDÉES OPPOSÉES)
+            // =====================================================================
+            function openLoopModal() {
+                const body = openModalShell("Mode Boucle · 2 Idées Opposées");
+                loopIndex = 0;
+                loopCount = 1;
+                renderLoopCard(body);
+            }
+
+            function renderLoopCard(container) {
+                const list = appState.contradictions;
+                if (list.length === 0) {
+                    container.innerHTML = `<p class="text-sm text-slate-700 font-medium">Ajoute d'abord une paire de contradiction dans l'onglet Mes Piliers.</p>`;
+                    return;
+                }
+                const item = list[loopIndex % list.length];
+                container.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs text-slate-600 font-medium">Confronte l'idée réflexe à la réalité opposée en boucle.</p>
+                        <span class="text-[11px] font-extrabold bg-blue-100 text-blue-900 border border-blue-300 px-3 py-1 rounded-full shrink-0">
+                            Répétition #${loopCount}
+                        </span>
+                    </div>
+                    <div class="space-y-3.5 py-2">
+                        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-300">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600">1. Idée réflexe</span>
+                            <p class="text-sm text-slate-800 font-semibold mt-1">${escapeHTML(item.illusion)}</p>
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="w-9 h-9 rounded-full bg-sky-100 border border-sky-300 text-cobalt flex items-center justify-center font-extrabold">
+                                ↓
+                            </div>
+                        </div>
+                        <div class="p-6 rounded-3xl bg-gradient-to-br from-cobalt to-ocean text-white shadow-lg animate-breathe">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">2. Idée opposée</span>
+                            <p class="text-base sm:text-lg font-extrabold mt-1.5 leading-snug">${escapeHTML(item.reality)}</p>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-next-loop" class="w-full bg-cobalt hover:bg-blue-800 text-white text-xs sm:text-sm font-extrabold py-3.5 rounded-full shadow-sm transition-colors cursor-pointer">
+                        Paire suivante (${(loopIndex % list.length) + 1}/${list.length}) · Continuer la boucle
+                    </button>
+                `;
+            }
+
+            // =====================================================================
+            // RENDU DE L'ONGLET 2 (MES 4 PILIERS)
+            // =====================================================================
+            function renderPillars() {
+                document.getElementById('anchor-gesture-input').value = appState.anchor.gesture;
+                document.getElementById('anchor-scene-input').value = appState.anchor.scene;
+                document.getElementById('anchor-recharge-badge').textContent = `${appState.anchor.rechargesThisWeek} / 3 recharges cette semaine`;
+
+                const cList = document.getElementById('contradictions-list');
+                cList.innerHTML = appState.contradictions.map(item => `
+                    <div class="p-4 rounded-2xl bg-ice border border-sky-200 flex items-start justify-between gap-3">
+                        <div class="space-y-1 text-xs">
+                            <p class="text-slate-600 line-through">${escapeHTML(item.illusion)}</p>
+                            <p class="text-slate-900 font-extrabold">${escapeHTML(item.reality)}</p>
+                        </div>
+                        <button type="button" data-delete-contradiction="${item.id}" class="text-slate-400 hover:text-red-600 p-1 font-bold text-xs cursor-pointer" title="Supprimer">
+                            <span class="pointer-events-none">✕</span>
+                        </button>
+                    </div>
+                `).join('');
+
+                const dList = document.getElementById('deconstruction-list');
+                dList.innerHTML = appState.deconstructions.map(item => `
+                    <div class="p-4 rounded-2xl bg-ice border border-sky-200 flex flex-col justify-between gap-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="text-xs font-extrabold text-blue-900">${escapeHTML(item.food)}</h4>
+                            <button type="button" data-delete-deconstruction="${item.id}" class="text-slate-400 hover:text-red-600 font-bold text-xs cursor-pointer">
+                                <span class="pointer-events-none">✕</span>
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-700 font-medium leading-relaxed">${escapeHTML(item.impact)}</p>
+                    </div>
+                `).join('');
+
+                renderEssentials();
+            }
+
+            function renderEssentials() {
+                const grid = document.getElementById('essentials-grid');
+                const checkedCount = appState.essentials.filter(e => e.checked).length;
+                document.getElementById('essentials-count').textContent = `${checkedCount}/${appState.essentials.length} en stock`;
+
+                grid.innerHTML = appState.essentials.map(item => `
+                    <button type="button" data-toggle-essential="${item.id}" class="flex items-center gap-3 p-3 rounded-2xl border-2 text-left transition-colors cursor-pointer ${item.checked ? 'bg-sky-50 border-sky-300 text-slate-900' : 'bg-white border-slate-200 text-slate-400'}">
+                        <span class="w-5 h-5 rounded-full flex items-center justify-center border-2 shrink-0 text-[11px] font-extrabold pointer-events-none ${item.checked ? 'bg-emeraldOk border-emeraldOk text-white' : 'border-slate-300 bg-white'}">
+                            ${item.checked ? '✓' : ''}
+                        </span>
+                        <span class="text-xs font-extrabold pointer-events-none ${item.checked ? '' : 'line-through'}">${escapeHTML(item.name)}</span>
+                    </button>
+                `).join('');
+            }
+
+            // =====================================================================
+            // RENDU DE L'ONGLET 3 (SUIVI & HISTORIQUE DATÉ)
+            // =====================================================================
+            function getTodayISODate() {
+                const now = new Date();
+                const offset = now.getTimezoneOffset();
+                const local = new Date(now.getTime() - offset * 60 * 1000);
+                return local.toISOString().split('T')[0];
+            }
+
+            function formatFrenchDate(isoDate) {
+                try {
+                    const [year, month, day] = isoDate.split('-').map(Number);
+                    const dateObj = new Date(year, month - 1, day);
+                    return dateObj.toLocaleDateString('fr-FR', {
+                        weekday: 'long',
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+                } catch (e) {
+                    return isoDate;
+                }
+            }
+
+            function renderTrackingDraftButtons() {
+                ['dinnerCap', 'calmEvening', 'clearMorning'].forEach(key => {
+                    const isActive = currentTrackingDraft[key];
+                    const btn = document.getElementById(`btn-track-${key}`);
+                    const icon = document.getElementById(`icon-track-${key}`);
+                    if (!btn || !icon) return;
+
+                    if (isActive) {
+                        btn.className = "p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer";
+                        icon.className = "w-7 h-7 rounded-full bg-emeraldOk text-white flex items-center justify-center shrink-0 font-extrabold text-xs pointer-events-none";
+                        icon.textContent = "✓";
+                    } else {
+                        btn.className = "p-4 rounded-2xl border-2 border-sky-200 bg-ice text-slate-800 hover:bg-sky-50 text-left transition-all flex items-center justify-between gap-2.5 cursor-pointer";
+                        icon.className = "w-7 h-7 rounded-full bg-white border-2 border-sky-300 flex items-center justify-center shrink-0 pointer-events-none";
+                        icon.textContent = "";
+                    }
+                });
+            }
+
+            function renderTrackingHistory() {
+                const listEl = document.getElementById('tracking-history-list');
+                const badgeEl = document.getElementById('history-total-badge');
+                const history = appState.trackingHistory || [];
+
+                badgeEl.textContent = `${history.length} jour${history.length > 1 ? 's' : ''} validé${history.length > 1 ? 's' : ''}`;
+
+                if (history.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="p-6 rounded-3xl bg-ice border-2 border-dashed border-sky-200 text-center space-y-1.5">
+                            <p class="text-sm font-extrabold text-slate-800">Aucune journée enregistrée pour l'instant</p>
+                            <p class="text-xs text-slate-600 font-medium">Coche tes réussites ci-dessus pour démarrer ton historique.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const sorted = [...history].sort((a, b) => b.date.localeCompare(a.date));
+
+                listEl.innerHTML = sorted.map(entry => {
+                    const formattedDate = formatFrenchDate(entry.date);
+                    const capitalizedDate = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+                    return `
+                        <div class="p-4 rounded-2xl bg-ice border border-sky-200 flex items-start justify-between gap-3">
+                            <div class="space-y-2 min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHTML(capitalizedDate)}</span>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${entry.dinnerCap ? `<span class="text-[11px] font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300 px-2.5 py-0.5 rounded-full">✓ Cap dîner tenu</span>` : ''}
+                                    ${entry.calmEvening ? `<span class="text-[11px] font-extrabold bg-blue-100 text-blue-900 border border-blue-300 px-2.5 py-0.5 rounded-full">✓ Calme nerveux au coucher</span>` : ''}
+                                    ${entry.clearMorning ? `<span class="text-[11px] font-extrabold bg-cyan-100 text-cyan-900 border border-cyan-300 px-2.5 py-0.5 rounded-full">✓ Clarté mentale au réveil</span>` : ''}
+                                </div>
+                                ${entry.note ? `<p class="text-xs text-slate-700 font-medium italic">« ${escapeHTML(entry.note)} »</p>` : ''}
+                            </div>
+                            <button type="button" data-delete-history="${entry.id}" title="Supprimer cette journée" class="w-8 h-8 rounded-full bg-white hover:bg-red-50 text-slate-400 hover:text-red-600 border border-sky-200 flex items-center justify-center text-xs font-extrabold shrink-0 transition-colors cursor-pointer">
+                                <span class="pointer-events-none">✕</span>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // =====================================================================
+            // DÉLÉGATION GLOBALE DE TOUS LES CLICS & SAISIES
+            // =====================================================================
+            document.addEventListener('click', (e) => {
+                // Fermeture fiable de la modale sur la croix ou sur le fond extérieur
+                if (e.target.closest('[data-close-modal]') || e.target.dataset.modalBackdrop === 'true') {
+                    closeActionModal();
+                    return;
+                }
+
+                // Contrôles des minuteurs
+                if (e.target.closest('#btn-timer-toggle')) {
+                    toggleTimerPlayPause();
+                    return;
+                }
+                const resetTimerBtn = e.target.closest('[data-timer-reset]');
+                if (resetTimerBtn) {
+                    setTimerDuration(parseInt(resetTimerBtn.dataset.timerReset, 10), false);
+                    return;
+                }
+                const presetTimerBtn = e.target.closest('[data-timer-preset]');
+                if (presetTimerBtn) {
+                    setTimerDuration(parseInt(presetTimerBtn.dataset.timerPreset, 10), false);
+                    return;
+                }
+
+                // Sélection d'un créneau SAS (1600, 1800, 1900, 1930)
+                const stepBtn = e.target.closest('[data-sas-step]');
+                if (stepBtn) {
+                    manualSasOverride = stepBtn.dataset.sasStep;
+                    renderSasBanner();
+                    return;
+                }
+
+                // Boutons CTA du bandeau SAS
+                const sasCtaBtn = e.target.closest('[data-sas-cta]');
+                if (sasCtaBtn) {
+                    const type = sasCtaBtn.dataset.sasCta;
+                    if (type === 'loop') {
+                        openLoopModal();
+                    } else {
+                        openActionModal(type);
+                    }
+                    return;
+                }
+
+                // Les 4 boutons d'aiguillage immédiat
+                const actionModalBtn = e.target.closest('[data-action-modal]');
+                if (actionModalBtn) {
+                    openActionModal(actionModalBtn.dataset.actionModal);
+                    return;
+                }
+
+                // Changement d'onglet
+                const tabBtn = e.target.closest('[data-switch-tab]');
+                if (tabBtn) {
+                    switchTab(tabBtn.dataset.switchTab);
+                    return;
+                }
+
+                // Épinglage du dîner validé sur l'accueil
+                if (e.target.closest('#btn-change-pinned')) {
+                    openActionModal('batterie');
+                    return;
+                }
+                if (e.target.closest('#btn-clear-pinned')) {
+                    appState.pinnedDinner = null;
+                    saveState();
+                    renderPinnedDinner();
+                    renderSasBanner();
+                    showToast("Dîner retiré de l'accueil");
+                    return;
+                }
+
+                // Contrôles Surcharge nerveuse (12 gestes), Dopamine & Mode Boucle
+                if (e.target.closest('#btn-next-gesture')) {
+                    gestureIndex = (gestureIndex + 1) % decompressionGestures.length;
+                    const chosen = decompressionGestures[gestureIndex];
+                    setTimerDuration(chosen.minutes * 60, false);
+                    renderSurchargeModal(document.getElementById('modal-body'));
+                    return;
+                }
+                if (e.target.closest('#btn-toggle-all-gestures')) {
+                    isAllGesturesOpen = !isAllGesturesOpen;
+                    renderSurchargeModal(document.getElementById('modal-body'));
+                    return;
+                }
+                const pickGestureBtn = e.target.closest('[data-pick-gesture]');
+                if (pickGestureBtn) {
+                    gestureIndex = parseInt(pickGestureBtn.dataset.pickGesture, 10);
+                    const chosen = decompressionGestures[gestureIndex];
+                    setTimerDuration(chosen.minutes * 60, false);
+                    isAllGesturesOpen = false;
+                    renderSurchargeModal(document.getElementById('modal-body'));
+                    return;
+                }
+                if (e.target.closest('#btn-next-drink')) {
+                    drinkIndex++;
+                    renderDopamineModal(document.getElementById('modal-body'));
+                    return;
+                }
+                if (e.target.closest('#btn-dopamine-loop') || e.target.closest('#btn-open-loop')) {
+                    openLoopModal();
+                    return;
+                }
+                if (e.target.closest('#btn-next-loop')) {
+                    loopIndex++;
+                    loopCount++;
+                    renderLoopCard(document.getElementById('modal-body'));
+                    return;
+                }
+
+                // Contrôles du sélecteur de repas
+                const filterBtn = e.target.closest('[data-meal-filter]');
+                if (filterBtn) {
+                    activeMealFilter = filterBtn.dataset.mealFilter;
+                    currentHighlightedMealId = null;
+                    renderBatteryZeroModal(document.getElementById('modal-body'), true);
+                    return;
+                }
+
+                if (e.target.closest('#btn-draw-meal')) {
+                    const pool = getFilteredMeals();
+                    if (pool.length > 0) {
+                        const candidates = (pool.length > 1 && currentHighlightedMealId !== null)
+                            ? pool.filter(m => m.id !== currentHighlightedMealId)
+                            : pool;
+                        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+                        currentHighlightedMealId = chosen.id;
+                        renderBatteryZeroModal(document.getElementById('modal-body'), false);
+                    }
+                    return;
+                }
+
+                if (e.target.closest('#btn-confirm-meal')) {
+                    const pool = getFilteredMeals();
+                    const chosen = pool.find(m => m.id === currentHighlightedMealId) || pool[0];
+                    if (chosen) {
+                        appState.pinnedDinner = chosen.title;
+                        saveState();
+                        renderPinnedDinner();
+                        renderSasBanner();
+                        closeActionModal();
+                        showToast(`Dîner verrouillé : ${chosen.title}`);
+                    } else {
+                        closeActionModal();
+                    }
+                    return;
+                }
+
+                if (e.target.closest('#btn-toggle-meal-drawer')) {
+                    isMealDrawerOpen = !isMealDrawerOpen;
+                    renderBatteryZeroModal(document.getElementById('modal-body'), false);
+                    return;
+                }
+
+                const deleteMealBtn = e.target.closest('[data-delete-meal]');
+                if (deleteMealBtn) {
+                    const mealId = parseInt(deleteMealBtn.dataset.deleteMeal, 10);
+                    const mealToDelete = appState.meals.find(m => m.id === mealId);
+                    if (mealToDelete) {
+                        appState.meals = appState.meals.filter(m => m.id !== mealId);
+                        if (appState.pinnedDinner === mealToDelete.title) {
+                            appState.pinnedDinner = null;
+                            renderPinnedDinner();
+                            renderSasBanner();
+                        }
+                        saveState();
+                        if (currentHighlightedMealId === mealId) {
+                            currentHighlightedMealId = null;
+                        }
+                        document.getElementById('modal-title').textContent = `Choisir le dîner · Tes repas (${appState.meals.length})`;
+                        renderBatteryZeroModal(document.getElementById('modal-body'), currentHighlightedMealId === null);
+                        showToast(`Repas supprimé : ${mealToDelete.title}`);
+                    }
+                    return;
+                }
+
+                const selectMealRow = e.target.closest('[data-select-meal]');
+                if (selectMealRow) {
+                    currentHighlightedMealId = parseInt(selectMealRow.dataset.selectMeal, 10);
+                    isMealDrawerOpen = false;
+                    renderBatteryZeroModal(document.getElementById('modal-body'), false);
+                    return;
+                }
+
+                if (e.target.closest('#btn-reset-meals')) {
+                    appState.meals = JSON.parse(JSON.stringify(SEED.meals));
+                    saveState();
+                    currentHighlightedMealId = null;
+                    document.getElementById('modal-title').textContent = `Choisir le dîner · Tes repas (${appState.meals.length})`;
+                    renderBatteryZeroModal(document.getElementById('modal-body'), true);
+                    showToast(`Liste initiale restaurée (${appState.meals.length} repas)`);
+                    return;
+                }
+
+                if (e.target.closest('#btn-add-custom-meal')) {
+                    const input = document.getElementById('new-meal-title-input');
+                    const title = input ? input.value.trim() : '';
+                    if (!title) return;
+
+                    const newMeal = {
+                        id: Date.now(),
+                        title,
+                        express: document.getElementById('new-meal-express')?.checked || false,
+                        lowGI: document.getElementById('new-meal-lowgi')?.checked || false,
+                        noCheese: document.getElementById('new-meal-nocheese')?.checked || false,
+                        tip: "Accompagne d'une poignée de crudités croquantes si tu veux du croquant."
+                    };
+                    appState.meals.unshift(newMeal);
+                    saveState();
+                    currentHighlightedMealId = newMeal.id;
+                    document.getElementById('modal-title').textContent = `Choisir le dîner · Tes repas (${appState.meals.length})`;
+                    renderBatteryZeroModal(document.getElementById('modal-body'), false);
+                    showToast("Nouveau repas ajouté à ta liste");
+                    return;
+                }
+
+                // Contrôles de l'onglet Mes Piliers
+                if (e.target.closest('#btn-save-anchor')) {
+                    appState.anchor.gesture = document.getElementById('anchor-gesture-input').value.trim();
+                    appState.anchor.scene = document.getElementById('anchor-scene-input').value.trim();
+                    saveState();
+                    renderPillars();
+                    showToast("Ton geste d'ancrage est enregistré");
+                    return;
+                }
+
+                if (e.target.closest('#btn-recharge-anchor')) {
+                    appState.anchor.rechargesThisWeek = (appState.anchor.rechargesThisWeek || 0) + 1;
+                    saveState();
+                    renderPillars();
+                    showToast("Circuit d'ancrage rechargé au calme (+1)");
+                    return;
+                }
+
+                if (e.target.closest('#btn-add-contradiction')) {
+                    const ill = document.getElementById('new-illusion-input').value.trim();
+                    const real = document.getElementById('new-reality-input').value.trim();
+                    if (!ill || !real) return;
+                    appState.contradictions.push({ id: Date.now(), illusion: ill, reality: real });
+                    document.getElementById('new-illusion-input').value = '';
+                    document.getElementById('new-reality-input').value = '';
+                    saveState();
+                    renderPillars();
+                    showToast("Paire de contradiction ajoutée");
+                    return;
+                }
+
+                const delContraBtn = e.target.closest('[data-delete-contradiction]');
+                if (delContraBtn) {
+                    const id = parseInt(delContraBtn.dataset.deleteContradiction, 10);
+                    appState.contradictions = appState.contradictions.filter(c => c.id !== id);
+                    saveState();
+                    renderPillars();
+                    return;
+                }
+
+                if (e.target.closest('#btn-add-deconstruction')) {
+                    const food = document.getElementById('new-food-name').value.trim();
+                    const impact = document.getElementById('new-food-impact').value.trim();
+                    if (!food || !impact) return;
+                    appState.deconstructions.push({ id: Date.now(), food, impact });
+                    document.getElementById('new-food-name').value = '';
+                    document.getElementById('new-food-impact').value = '';
+                    saveState();
+                    renderPillars();
+                    showToast("Fiche biochimique ajoutée");
+                    return;
+                }
+
+                const delDeconstBtn = e.target.closest('[data-delete-deconstruction]');
+                if (delDeconstBtn) {
+                    const id = parseInt(delDeconstBtn.dataset.deleteDeconstruction, 10);
+                    appState.deconstructions = appState.deconstructions.filter(d => d.id !== id);
+                    saveState();
+                    renderPillars();
+                    return;
+                }
+
+                const essBtn = e.target.closest('[data-toggle-essential]');
+                if (essBtn) {
+                    const id = parseInt(essBtn.dataset.toggleEssential, 10);
+                    const item = appState.essentials.find(x => x.id === id);
+                    if (item) item.checked = !item.checked;
+                    saveState();
+                    renderEssentials();
+                    return;
+                }
+
+                // Contrôles de l'onglet Suivi & Historique
+                const trackToggleBtn = e.target.closest('[data-tracking-toggle]');
+                if (trackToggleBtn) {
+                    const key = trackToggleBtn.dataset.trackingToggle;
+                    currentTrackingDraft[key] = !currentTrackingDraft[key];
+                    renderTrackingDraftButtons();
+                    return;
+                }
+
+                if (e.target.closest('#btn-save-tracking-day')) {
+                    const dateVal = document.getElementById('tracking-date-input').value || getTodayISODate();
+                    const noteVal = document.getElementById('tracking-note-input').value.trim();
+
+                    if (!currentTrackingDraft.dinnerCap && !currentTrackingDraft.calmEvening && !currentTrackingDraft.clearMorning) {
+                        showToast("Coche au moins un indicateur pour valider la journée");
+                        return;
+                    }
+
+                    appState.trackingHistory = appState.trackingHistory.filter(item => item.date !== dateVal);
+                    appState.trackingHistory.push({
+                        id: Date.now(),
+                        date: dateVal,
+                        dinnerCap: currentTrackingDraft.dinnerCap,
+                        calmEvening: currentTrackingDraft.calmEvening,
+                        clearMorning: currentTrackingDraft.clearMorning,
+                        note: noteVal
+                    });
+
+                    document.getElementById('tracking-note-input').value = '';
+                    saveState();
+                    renderTrackingHistory();
+                    showToast("Journée enregistrée dans ton historique !");
+                    return;
+                }
+
+                const delHistoryBtn = e.target.closest('[data-delete-history]');
+                if (delHistoryBtn) {
+                    const id = parseInt(delHistoryBtn.dataset.deleteHistory, 10);
+                    appState.trackingHistory = appState.trackingHistory.filter(h => h.id !== id);
+                    saveState();
+                    renderTrackingHistory();
+                    showToast("Entrée supprimée de l'historique");
+                }
+            });
+
+            // Recherche en direct dans le tiroir des repas
+            document.addEventListener('input', (e) => {
+                if (e.target && e.target.id === 'meal-search-input') {
+                    mealSearchQuery = e.target.value;
+                    const pool = getFilteredMeals();
+                    const countLabel = document.getElementById('meal-drawer-count');
+                    const listContainer = document.getElementById('meal-drawer-list');
+                    if (countLabel) {
+                        countLabel.textContent = `${pool.length} plat${pool.length > 1 ? 's' : ''} affiché${pool.length > 1 ? 's' : ''}`;
+                    }
+                    if (listContainer) {
+                        listContainer.innerHTML = renderMealDrawerItems(pool);
+                    }
+                }
+            });
+
+            // Fermeture de la modale via la touche Échap
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeActionModal();
+                }
+            });
+
+            // =====================================================================
+            // INITIALISATION IMMÉDIATE
+            // =====================================================================
+            document.getElementById('tracking-date-input').value = getTodayISODate();
+            renderPinnedDinner();
+            renderSasBanner();
+            renderPillars();
+            renderTrackingDraftButtons();
+            renderTrackingHistory();
+        });
+    </script>
+
+    <script>
+        if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch((err) => console.error('SW:', err));
+            });
+        }
+    </script>
+</body>
+</html>
